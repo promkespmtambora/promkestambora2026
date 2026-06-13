@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>SIMKES Tambora</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0B2F45;--blue:#1565C0;--teal:#00796B;--green:#2E7D32;
+  --red:#C62828;--orange:#E65100;--indigo:#283593;--purple:#6A1B9A;
+  --bg:#EEF2F7;--card:#fff;--border:#D0DAE5;--text:#1A2B3C;--muted:#607080;
+}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:13.5px}
+.hidden{display:none!important}
+
+/* LOGIN */
+#page-login{min-height:100vh;display:flex;background:linear-gradient(135deg,#0B2F45 0%,#1565C0 55%,#00796B 100%)}
+.login-left{flex:1;display:flex;flex-direction:column;justify-content:center;padding:3rem;color:#fff}
+.ll-brand{display:flex;align-items:center;gap:.75rem;margin-bottom:2rem}
+.ll-ico{width:56px;height:56px;background:rgba(255,255,255,.15);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.7rem;border:1.5px solid rgba(255,255,255,.25)}
+.ll-brand h1{font-size:1.35rem;font-weight:800}
+.ll-brand p{font-size:.74rem;opacity:.7}
+.login-left h2{font-size:1.9rem;font-weight:800;line-height:1.25;margin-bottom:.7rem}
+.login-left .desc{font-size:.86rem;opacity:.75;line-height:1.75;max-width:380px}
+.mc-row{display:flex;gap:.7rem;margin-top:1.8rem;flex-wrap:wrap}
+.mcard{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:.75rem .9rem;flex:1;min-width:160px}
+.mcard .mc-ico{font-size:1.3rem;margin-bottom:.28rem}
+.mcard h4{font-size:.8rem;font-weight:700;margin-bottom:.18rem}
+.mcard p{font-size:.7rem;opacity:.7;line-height:1.5}
+.login-right{width:440px;background:#fff;display:flex;align-items:center;justify-content:center;padding:2.5rem;box-shadow:-8px 0 40px rgba(0,0,0,.25)}
+.login-box{width:100%}
+.lhead{margin-bottom:1.8rem}
+.lhead h3{font-size:1.3rem;font-weight:800;color:var(--navy)}
+.lhead p{font-size:.77rem;color:var(--muted);margin-top:.22rem}
+.fg{margin-bottom:.9rem}
+.fg label{display:block;font-size:.69rem;font-weight:700;color:#3A5060;margin-bottom:.32rem;text-transform:uppercase;letter-spacing:.04em}
+.fg input,.fg select{width:100%;padding:.62rem .82rem;border:1.5px solid #D0DAE5;border-radius:9px;font-size:.88rem;color:var(--text);background:#F4F7FB;outline:none;transition:all .2s;font-family:inherit}
+.fg input:focus,.fg select:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(21,101,192,.12)}
+.pw-wrap{position:relative}
+.pw-wrap input{padding-right:2.8rem}
+.pw-toggle{position:absolute;right:.75rem;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:1rem;color:var(--muted)}
+.login-err{background:#FFEBEE;border:1px solid #FFCDD2;color:var(--red);border-radius:8px;padding:.52rem .82rem;font-size:.79rem;margin-bottom:.85rem;display:flex;align-items:center;gap:.4rem}
+.btn-login-sub{width:100%;padding:.8rem;background:linear-gradient(135deg,#0B2F45,#1565C0);color:#fff;border:none;border-radius:9px;font-size:.9rem;font-weight:700;cursor:pointer;transition:opacity .2s;margin-top:.25rem}
+.btn-login-sub:hover{opacity:.88}
+.login-footer{margin-top:1.5rem;text-align:center;font-size:.71rem;color:var(--muted)}
+@media(max-width:700px){.login-left{display:none}.login-right{width:100%}}
+
+/* APP */
+#page-app{min-height:100vh;display:flex;flex-direction:column}
+.topbar{background:var(--navy);color:#fff;height:52px;display:flex;align-items:center;padding:0 1.1rem;justify-content:space-between;position:sticky;top:0;z-index:200;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.tb-brand{display:flex;align-items:center;gap:.55rem}
+.tb-brand .logo{font-size:1.3rem}
+.tb-brand h2{font-size:.9rem;font-weight:800}
+.tb-brand p{font-size:.64rem;opacity:.6}
+.tb-right{display:flex;align-items:center;gap:.75rem}
+.tb-chip{display:flex;align-items:center;gap:.45rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:25px;padding:.28rem .75rem .28rem .38rem}
+.tb-av{width:26px;height:26px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:#fff;flex-shrink:0}
+.tb-nm{font-size:.76rem;font-weight:700}
+.tb-rl{font-size:.62rem;opacity:.65}
+.tb-per{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:6px;padding:.25rem .62rem;font-size:.71rem}
+.btn-out{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;padding:.28rem .68rem;border-radius:7px;font-size:.71rem;cursor:pointer}
+.btn-out:hover{background:rgba(255,255,255,.2)}
+
+/* MODULE BAR */
+.mod-bar{background:#132D40;border-bottom:1px solid rgba(255,255,255,.1);display:flex;padding:0 1.1rem;gap:.15rem}
+.mod-btn{padding:.52rem 1rem;font-size:.79rem;font-weight:600;color:rgba(255,255,255,.52);border-bottom:2.5px solid transparent;cursor:pointer;display:flex;align-items:center;gap:.38rem;transition:all .2s;white-space:nowrap}
+.mod-btn:hover{color:rgba(255,255,255,.85)}
+.mod-btn.active{color:#fff;border-bottom-color:#4FC3F7}
+
+/* LAYOUT */
+.app-body{display:flex;flex:1}
+.sidebar{width:215px;background:#fff;border-right:1px solid var(--border);display:flex;flex-direction:column;position:sticky;top:88px;height:calc(100vh - 88px);overflow-y:auto;flex-shrink:0}
+.sb-sec{padding:.55rem .78rem .2rem;font-size:.62rem;font-weight:800;color:#9AABBF;text-transform:uppercase;letter-spacing:.07em;margin-top:.35rem}
+.ni{display:flex;align-items:center;gap:.52rem;padding:.52rem .82rem;margin:.05rem .45rem;border-radius:8px;cursor:pointer;color:#3A5060;font-size:.8rem;font-weight:500;transition:all .18s;position:relative}
+.ni:hover{background:#EEF4FB;color:var(--blue)}
+.ni.active{background:#DEEAFB;color:var(--blue);font-weight:700}
+.ni.active::before{content:'';position:absolute;left:-8px;top:22%;height:56%;width:3px;background:var(--blue);border-radius:2px}
+.ni-ic{font-size:.93rem;width:18px;text-align:center}
+.ni-bd{margin-left:auto;background:var(--blue);color:#fff;font-size:.59rem;font-weight:700;border-radius:20px;padding:.06rem .38rem}
+.sb-bot{margin-top:auto;border-top:1px solid var(--border);padding:.65rem .82rem}
+.ver{font-size:.64rem;color:#9AABBF}
+.main-content{flex:1;overflow-y:auto;padding:1.25rem}
+
+/* PAGE HEADER */
+.ph{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1.1rem;flex-wrap:wrap;gap:.65rem}
+.ph h2{font-size:1.05rem;font-weight:800;color:var(--navy)}
+.ph p{font-size:.76rem;color:var(--muted);margin-top:.16rem}
+.pa{display:flex;gap:.45rem;flex-wrap:wrap}
+
+/* STAT */
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.72rem;margin-bottom:1.1rem}
+.sc{background:#fff;border-radius:11px;padding:.9rem 1rem;border:1px solid var(--border);box-shadow:0 1px 5px rgba(0,0,0,.06);position:relative;overflow:hidden}
+.sc::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%}
+.sc-ico{font-size:1.35rem;margin-bottom:.3rem}
+.sc-val{font-size:1.8rem;font-weight:800;line-height:1;color:var(--navy)}
+.sc-lbl{font-size:.68rem;color:var(--muted);margin-top:.25rem}
+.c1::before{background:var(--blue)}.c2::before{background:var(--teal)}.c3::before{background:var(--green)}.c4::before{background:var(--orange)}.c5::before{background:var(--indigo)}.c6::before{background:var(--purple)}
+
+/* PANEL */
+.panel{background:#fff;border-radius:11px;border:1px solid var(--border);box-shadow:0 1px 5px rgba(0,0,0,.06);margin-bottom:1rem;overflow:hidden}
+.ph2{padding:.68rem 1rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.ph2 h3{font-size:.83rem;font-weight:700;color:var(--navy)}
+.pb{padding:1rem}
+.pb.p0{padding:0}
+
+/* FORM */
+.fg2{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.72rem}
+.ff{display:flex;flex-direction:column;gap:.26rem}
+.ff label{font-size:.68rem;font-weight:700;color:#3A5060;text-transform:uppercase;letter-spacing:.04em}
+.ff input,.ff select,.ff textarea{padding:.54rem .72rem;border:1.5px solid #D0DAE5;border-radius:8px;font-size:.84rem;color:var(--text);background:#F8FAFD;outline:none;transition:all .2s;width:100%;font-family:inherit}
+.ff input:focus,.ff select:focus,.ff textarea:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(21,101,192,.1)}
+.ff textarea{resize:vertical;min-height:56px}
+.ff.full{grid-column:1/-1}
+.form-foot{display:flex;justify-content:flex-end;gap:.52rem;padding-top:.82rem;margin-top:.82rem;border-top:1px solid var(--border)}
+
+/* BTN */
+.btn{padding:.44rem .9rem;border:none;border-radius:8px;font-size:.76rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:.3rem;transition:all .18s}
+.btn-primary{background:var(--blue);color:#fff}.btn-primary:hover{background:#0D47A1}
+.btn-success{background:var(--green);color:#fff}.btn-success:hover{background:#1B5E20}
+.btn-teal{background:var(--teal);color:#fff}.btn-teal:hover{background:#00574B}
+.btn-danger{background:var(--red);color:#fff}.btn-danger:hover{background:#8E0000}
+.btn-orange{background:var(--orange);color:#fff}.btn-orange:hover{background:#BF360C}
+.btn-outline{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}.btn-outline:hover{background:#EEF4FB}
+.btn-ghost{background:#EEF2F7;color:#3A5060;border:1px solid #D0DAE5}.btn-ghost:hover{background:#E2E8F0}
+.btn-sm{padding:.26rem .58rem;font-size:.7rem}
+
+/* TABLE */
+.tw{overflow-x:auto}
+table.ut{width:100%;border-collapse:collapse;font-size:.76rem}
+table.ut thead th{background:#F4F7FB;color:#3A5060;font-weight:700;padding:.5rem .68rem;text-align:left;border-bottom:1.5px solid #D0DAE5;white-space:nowrap}
+table.ut tbody td{padding:.46rem .68rem;border-bottom:1px solid #EDF2F7;vertical-align:middle}
+table.ut tbody tr:hover td{background:#F8FBFF}
+table.ut tfoot td{background:#EEF3F8;font-weight:700;padding:.42rem .68rem;border-top:1.5px solid #D0DAE5}
+.badge{display:inline-block;padding:.15rem .48rem;border-radius:20px;font-size:.66rem;font-weight:700;white-space:nowrap}
+.b-blue{background:#E3F0FC;color:#1255A0}.b-teal{background:#E0F5F2;color:#005548}.b-green{background:#E8F5E9;color:#1B5E20}.b-gray{background:#ECEFF3;color:#4A6070}.b-orange{background:#FFF3E0;color:#BF360C}.b-red{background:#FFEBEE;color:#8E0000}
+
+/* GERMAS IND TABS */
+.ind-tabs{display:flex;gap:.28rem;flex-wrap:wrap;margin-bottom:.9rem}
+.ind-tab{padding:.36rem .82rem;border-radius:20px;font-size:.75rem;font-weight:600;cursor:pointer;border:1.5px solid var(--border);background:#fff;color:var(--muted);transition:all .18s}
+.ind-tab:hover{border-color:var(--blue);color:var(--blue)}
+.ind-tab.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+/* FOTO */
+.foto-upload-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin-top:.4rem}
+.fub{border:2px dashed #C8D5E0;border-radius:8px;min-height:90px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#F8FAFD;font-size:.7rem;color:#7A9BAA;cursor:pointer;position:relative;transition:all .18s;overflow:hidden}
+.fub:hover{border-color:var(--blue);background:#EEF4FB}
+.fub input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.fub img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;border-radius:6px}
+.fub .fub-ico{font-size:1.4rem;margin-bottom:.2rem;position:relative;z-index:1}
+.fub .fub-lbl{font-size:.65rem;position:relative;z-index:1}
+.fub .fub-del{position:absolute;top:3px;right:3px;background:rgba(198,40,40,.85);color:#fff;border:none;border-radius:50%;width:18px;height:18px;font-size:.68rem;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2}
+
+/* MODAL */
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.48);z-index:500;display:flex;align-items:center;justify-content:center;padding:1rem}
+.modal-box{background:#fff;border-radius:12px;width:620px;max-width:100%;max-height:92vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.modal-head{padding:.8rem 1rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#fff;z-index:1}
+.modal-head b{font-size:.88rem;color:var(--navy)}
+.modal-close{background:none;border:none;font-size:1.3rem;cursor:pointer;color:var(--muted);line-height:1}
+.modal-body{padding:1rem}
+.modal-foot{padding:.75rem 1rem;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:.5rem;position:sticky;bottom:0;background:#fff}
+
+.role-chip{display:inline-flex;align-items:center;padding:.15rem .48rem;border-radius:20px;font-size:.66rem;font-weight:700}
+.role-admin{background:#E8EAF6;color:#283593}.role-promkes{background:#E0F5F2;color:#005548}.role-viewer{background:#F3E5F5;color:#6A1B9A}
+
+/* TOAST */
+.toast{position:fixed;bottom:1.5rem;right:1.5rem;background:#1A2B3C;color:#fff;padding:.62rem 1.1rem;border-radius:9px;font-size:.79rem;z-index:9999;box-shadow:0 4px 20px rgba(0,0,0,.3);animation:tst .22s ease}
+@keyframes tst{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+
+/* LAPORAN CETAK */
+.lap-root{background:#fff;max-width:820px;margin:0 auto;font-size:.81rem;line-height:1.65;color:#111}
+.kop{display:flex;align-items:center;border-bottom:3px solid #000;padding-bottom:.55rem;margin-bottom:.45rem;gap:.9rem}
+.kop-logo{width:66px;height:66px;border:1px solid #aaa;display:flex;align-items:center;justify-content:center;font-size:1.7rem;flex-shrink:0;border-radius:4px}
+.kop-text{flex:1;text-align:center}
+.kop-text .k1{font-size:.72rem}.kop-text .k2{font-size:.88rem;font-weight:800;text-transform:uppercase;margin:.1rem 0}.kop-text .k3{font-size:.7rem}.kop-text .k4{font-size:.68rem;color:#333}
+.lt-block{text-align:center;margin:1.1rem 0 .9rem}
+.lt-block div{font-size:.82rem;font-weight:700;text-transform:uppercase}
+.lt-block .lt1{font-size:.88rem;text-decoration:underline}
+.bab{margin:.9rem 0 .35rem;font-size:.84rem;font-weight:800}
+.subbab{margin:.5rem 0 .2rem .75rem;font-size:.8rem;font-weight:700}
+.sub2{margin:.35rem 0 .15rem 1.5rem;font-size:.79rem;font-weight:700}
+.pars{margin:.15rem 0 .32rem 1.5rem;text-align:justify}
+.lap-list{margin:.15rem 0 .35rem 2rem;list-style:disc}
+.lap-list li{margin-bottom:.16rem}
+table.lt{width:100%;border-collapse:collapse;font-size:.76rem;margin:.3rem 0 .7rem}
+table.lt th{background:#D0D9E5;padding:.34rem .5rem;border:1px solid #999;text-align:center;font-weight:700;font-size:.72rem}
+table.lt td{padding:.31rem .5rem;border:1px solid #bbb;vertical-align:top}
+table.lt td.tc{text-align:center}
+table.lt tfoot td{background:#E8EEF4;font-weight:700}
+.lap-ttd{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:2rem;text-align:center;font-size:.79rem}
+.ttd-name{font-weight:800;text-decoration:underline;margin-top:2.5rem}
+.ttd-nip{font-size:.72rem}
+.foto-grid-print{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin:.5rem 0 1rem}
+.fg-box{border:1px solid #bbb;border-radius:4px;overflow:hidden;background:#F8F8F8}
+.fg-img{width:100%;height:160px;object-fit:cover;display:block}
+.fg-cap{font-size:.7rem;text-align:center;padding:.25rem .5rem;color:#444;border-top:1px solid #ddd}
+
+@media print{
+  #page-login,.topbar,.mod-bar,.sidebar,.ph .pa,.btn,.no-print{display:none!important}
+  .app-body{display:block}
+  .main-content{padding:0}
+  .panel,.lap-root{border:none;box-shadow:none;border-radius:0}
+  .fub input[type=file]{display:none}
+  @page{size:A4;margin:2cm}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="page-login">
+  <div class="login-left">
+    <div class="ll-brand"><div class="ll-ico">🏥</div><div><h1>SIMKES Tambora</h1><p>Sistem Informasi Manajemen Kesehatan</p></div></div>
+    <h2>Satu Platform,<br>Dua Modul Pelaporan</h2>
+    <p class="desc">Platform terintegrasi pelaporan Promosi Kesehatan Puskesmas Tambora, Dinas Kesehatan DKI Jakarta.</p>
+    <div class="mc-row">
+      <div class="mcard"><div class="mc-ico">📋</div><h4>Penyuluhan Kesehatan</h4><p>Laporan triwulan edukasi, komunikasi krisis & ABAT</p></div>
+      <div class="mcard"><div class="mc-ico">🌿</div><h4>GERMAS</h4><p>Laporan kegiatan Gerakan Masyarakat Hidup Sehat per indikator</p></div>
+    </div>
+  </div>
+  <div class="login-right">
+    <div class="login-box">
+      <div class="lhead"><h3>Masuk ke Sistem</h3><p>Gunakan akun yang diberikan administrator</p></div>
+      <div id="login-err" class="login-err hidden">⚠️ <span id="lerr"></span></div>
+      <div class="fg"><label>Username</label><input type="text" id="i-u" placeholder="Username" onkeydown="if(event.key==='Enter')doLogin()"></div>
+      <div class="fg"><label>Password</label><div class="pw-wrap"><input type="password" id="i-p" placeholder="Password" onkeydown="if(event.key==='Enter')doLogin()"><button class="pw-toggle" onclick="tglPw()" tabindex="-1">👁</button></div></div>
+      <button class="btn-login-sub" onclick="doLogin()">Masuk →</button>
+      <div class="login-footer">Lupa akun? Hubungi Admin Promkes Puskesmas Tambora<br><span style="display:block;margin-top:.25rem">© 2026 Puskesmas Tambora · Dinkes DKI Jakarta</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="page-app" class="hidden">
+  <div class="topbar">
+    <div class="tb-brand"><div class="logo">🏥</div><div><h2>SIMKES Tambora</h2><p>Puskesmas Tambora · Dinkes DKI Jakarta</p></div></div>
+    <div class="tb-right">
+      <div class="tb-per" id="tb-per">—</div>
+      <div class="tb-chip"><div class="tb-av" id="tb-av">?</div><div><div class="tb-nm" id="tb-nm">—</div><div class="tb-rl" id="tb-rl">—</div></div></div>
+      <button class="btn-out" onclick="doLogout()">⏻ Keluar</button>
+    </div>
+  </div>
+  <div class="mod-bar">
+    <div class="mod-btn active" id="mb-pen" onclick="switchMod('pen')">📋 Penyuluhan Kesehatan</div>
+    <div class="mod-btn" id="mb-germas" onclick="switchMod('germas')">🌿 GERMAS</div>
+  </div>
+  <div class="app-body">
+    <nav class="sidebar" id="sidebar"></nav>
+    <div class="main-content" id="mc"></div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div id="modal" class="hidden">
+  <div class="modal-box">
+    <div class="modal-head"><b id="modal-title">—</b><button class="modal-close" onclick="closeModal()">×</button></div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-foot" id="modal-foot"></div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════
+// ACCOUNTS
+// ═══════════════════════════════════════════════
+const ACCS=[
+  {u:'admin.tambora',  p:'Tambora@2026',   n:'Administrator Sistem',          unit:'PKM Tambora',        role:'admin'},
+  {u:'nabil.promkes',  p:'Nabil@2026',     n:'Nabil Abulfida Alfayadh, SKM',  unit:'PKM Tambora',        role:'promkes', nip:'199507112025061006'},
+  {u:'maisaroh',       p:'Maisaroh@2026',  n:'Maisaroh',                      unit:'PKM Tambora',        role:'promkes'},
+  {u:'tasya.promkes',  p:'Tasya@2026',     n:'Tasya Meilani Putri',           unit:'PKM Tambora',        role:'promkes'},
+  {u:'promkes.tambora',p:'Kel.Tambora@26', n:'Petugas Promkes Kel. Tambora',  unit:'Kel. Tambora',       role:'promkes'},
+  {u:'promkes.kaliany',p:'KalAny@2026',    n:'Petugas Kel. Kali Anyar',       unit:'Kel. Kali Anyar',    role:'promkes'},
+  {u:'promkes.dursel', p:'DurSel@2026',    n:'Petugas Kel. Duri Selatan',     unit:'Kel. Duri Selatan',  role:'promkes'},
+  {u:'promkes.durut',  p:'DurUt@2026',     n:'Petugas Kel. Duri Utara',       unit:'Kel. Duri Utara',    role:'promkes'},
+  {u:'promkes.jembesi',p:'JemBesi@2026',   n:'Petugas Kel. Jembatan Besi',    unit:'Kel. Jembatan Besi', role:'promkes'},
+  {u:'promkes.jemlima',p:'JemLima@2026',   n:'Petugas Kel. Jembatan Lima',    unit:'Kel. Jembatan Lima', role:'promkes'},
+  {u:'promkes.krend',  p:'Krend@2026',     n:'Petugas Kel. Krendang',         unit:'Kel. Krendang',      role:'promkes'},
+  {u:'promkes.tanser', p:'TanSer@2026',    n:'Petugas Kel. Tanah Sereal',     unit:'Kel. Tanah Sereal',  role:'promkes'},
+  {u:'promkes.angke',  p:'Angke@2026',     n:'Petugas Kel. Angke',            unit:'Kel. Angke',         role:'promkes'},
+  {u:'promkes.pekojan',p:'Pekojan@2026',   n:'Petugas Kel. Pekojan',          unit:'Kel. Pekojan',       role:'promkes'},
+  {u:'kapus.tambora',  p:'Kapus@2026',     n:'dr. Maryati Kasiman, M.KKK',    unit:'PKM Tambora',        role:'viewer', nip:'197803312006042007'},
+];
+
+const GI=[
+  {id:1,nm:'Peningkatan Aktivitas Fisik',ic:'🏃',col:'#1565C0',
+   jenis:['Senam Bersama','Jalan Sehat','Olahraga Rutin di Posyandu/Posbindu','Pelatihan Senam Kader','Lomba Olahraga','Lainnya']},
+  {id:2,nm:'Peningkatan PHBS',ic:'🧼',col:'#2E7D32',
+   jenis:['Penyuluhan PHBS Rumah Tangga','Penyuluhan PHBS Sekolah','Penyuluhan PHBS Tempat Kerja','Demo CTPS','Inspeksi Sanitasi','Lainnya']},
+  {id:3,nm:'Pangan Sehat & Perbaikan Gizi',ic:'🥦',col:'#E65100',
+   jenis:['Demo Masak Pangan Sehat','Penyuluhan Gizi Seimbang','Penyuluhan Protein Hewani/Stunting','Pemberian PMT','Pemantauan Tumbuh Kembang','Lainnya']},
+  {id:4,nm:'Pencegahan & Deteksi Dini',ic:'🩺',col:'#C62828',
+   jenis:['Skrining Hipertensi/DM','Cek Kesehatan Gratis','Penyuluhan TBC','Penyuluhan DBD/PSN','Posbindu PTM','Lainnya']},
+  {id:5,nm:'Peningkatan Kualitas Lingkungan',ic:'🌿',col:'#00796B',
+   jenis:['Kerja Bakti Lingkungan','PSN 3M Plus','Pengelolaan Sampah','Sanitasi Dasar','Inspeksi Jentik','Lainnya']},
+  {id:6,nm:'Edukasi Hidup Sehat',ic:'📚',col:'#6A1B9A',
+   jenis:['Penyuluhan Kesehatan di Posyandu','Penyuluhan di Sekolah','Edukasi Digital/Media Sosial','Seminar/Webinar Kesehatan','Lainnya']},
+];
+
+const TWS=[
+  {k:'TW1_2026',l:'Triwulan I 2026',s:'TW I 2026',rng:'Januari – Maret 2026',end:'30 Maret 2026'},
+  {k:'TW2_2026',l:'Triwulan II 2026',s:'TW II 2026',rng:'April – Juni 2026',end:'30 Juni 2026'},
+  {k:'TW3_2026',l:'Triwulan III 2026',s:'TW III 2026',rng:'Juli – September 2026',end:'30 September 2026'},
+  {k:'TW4_2026',l:'Triwulan IV 2026',s:'TW IV 2026',rng:'Oktober – Desember 2026',end:'31 Desember 2026'},
+];
+const MID=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const TATANAN=['Rumah Tangga','Sekolah','Tempat Kerja','Fasilitas Umum','Fasyankes','Pondok Pesantren'];
+
+// ═══════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════
+let S={user:null,mod:'pen',tw:'TW1_2026',bln:''};
+let _pp='pdash', _gp='gdash', _git=1;
+let _tmpF=[null,null,null,null];
+
+const now0=new Date();
+S.bln=`${now0.getFullYear()}-${String(now0.getMonth()+1).padStart(2,'0')}`;
+
+function getKapus(){return localStorage.getItem('simkes_kapus')||'dr. Maryati Kasiman, M.KKK';}
+function getKapusNip(){return localStorage.getItem('simkes_kapus_nip')||'197803312006042007';}
+function setKapus(n,nip){localStorage.setItem('simkes_kapus',n);localStorage.setItem('simkes_kapus_nip',nip);}
+
+function skPen(){return`simkes_pen_${S.user.u}_${S.tw}`;}
+function skG(){return`simkes_germas_${S.user.u}_${S.bln}`;}
+function emptyPen(){return{latar:{gambaran:'',masalah:'',tujuan:''},pen:[],krisis:{pra:[],saat:[],pasca:[]},abat:{hiv:[],kespro:[],napza:[]},penutup:{kesimpulan:'',kendala:'',evaluasi:'',tgl:''}};}
+function emptyG(){return{kegiatan:[],kampanye:[]};}
+function gPen(){try{const r=localStorage.getItem(skPen());return r?JSON.parse(r):emptyPen();}catch{return emptyPen();}}
+function sPen(d){try{localStorage.setItem(skPen(),JSON.stringify(d));}catch(e){}}
+function gG(){try{const r=localStorage.getItem(skG());return r?JSON.parse(r):emptyG();}catch{return emptyG();}}
+function sG(d){try{localStorage.setItem(skG(),JSON.stringify(d));}catch(e){}}
+
+// ═══════════════════════════════════════════════
+// AUTH
+// ═══════════════════════════════════════════════
+function tglPw(){const i=$('i-p');i.type=i.type==='password'?'text':'password';}
+function doLogin(){
+  const u=vv('i-u').trim(),p=vv('i-p');
+  if(!u||!p){lerr('Username dan password wajib diisi.');return;}
+  const acc=ACCS.find(a=>a.u===u&&a.p===p);
+  if(!acc){lerr('Username atau password salah.');return;}
+  S.user=acc;
+  $('page-login').classList.add('hidden');
+  $('page-app').classList.remove('hidden');
+  $('tb-av').textContent=acc.n.charAt(0).toUpperCase();
+  $('tb-nm').textContent=acc.n.split(' ').slice(0,2).join(' ');
+  $('tb-rl').textContent=acc.unit+' · '+{admin:'Admin',promkes:'Promkes',viewer:'Viewer'}[acc.role];
+  switchMod('pen');
+}
+function doLogout(){if(!confirm('Keluar?'))return;S.user=null;$('page-login').classList.remove('hidden');$('page-app').classList.add('hidden');$('i-p').value='';$('login-err').classList.add('hidden');}
+function lerr(m){$('login-err').classList.remove('hidden');$('lerr').textContent=m;}
+
+// ═══════════════════════════════════════════════
+// MODULE SWITCH
+// ═══════════════════════════════════════════════
+function switchMod(mod){
+  S.mod=mod;
+  ['pen','germas'].forEach(m=>$('mb-'+m).classList.toggle('active',m===mod));
+  if(mod==='pen') buildSbPen();
+  else buildSbGermas();
+}
+
+// ═══════════════════════════════════════════════
+// SELECTORS
+// ═══════════════════════════════════════════════
+function twSel(onch){
+  return`<select onchange="${onch}" style="width:100%;padding:.4rem .58rem;border:1.5px solid var(--border);border-radius:7px;font-size:.78rem;outline:none">${TWS.map(t=>`<option value="${t.k}" ${t.k===S.tw?'selected':''}>${t.s}</option>`).join('')}</select>`;
+}
+function blnSel(onch){
+  let o='';for(let y=2025;y<=2027;y++)for(let m=1;m<=12;m++){const k=`${y}-${String(m).padStart(2,'0')}`;o+=`<option value="${k}" ${k===S.bln?'selected':''}>${MID[m-1]} ${y}</option>`;}
+  return`<select onchange="${onch}" style="width:100%;padding:.4rem .58rem;border:1.5px solid var(--border);border-radius:7px;font-size:.78rem;outline:none">${o}</select>`;
+}
+
+function updPer(){
+  const tw=TWS.find(t=>t.k===S.tw);
+  const bp=S.bln.split('-');
+  $('tb-per').textContent=S.mod==='pen'?tw?.s||'—':MID[parseInt(bp[1])-1]+' '+bp[0];
+}
+
+// ═══════════════════════════════════════════════
+// SIDEBAR PENYULUHAN
+// ═══════════════════════════════════════════════
+function buildSbPen(){
+  const isAdmin=S.user.role==='admin';
+  $('sidebar').innerHTML=`
+    <div style="padding:.7rem .82rem;border-bottom:1px solid var(--border)">
+      <div class="ver" style="margin-bottom:.28rem;text-transform:uppercase;letter-spacing:.05em">Triwulan</div>
+      ${twSel("S.tw=this.value;buildSbPen()")}
+    </div>
+    <div class="sb-sec">Penyuluhan</div>
+    ${ni('pdash','📊','Dashboard',_pp)}
+    ${ni('platar','📝','Latar Belakang',_pp)}
+    ${ni('ppen','📋','Penyuluhan Umum',_pp,'nb-pen')}
+    ${ni('pkrisis','⚠️','Komunikasi Krisis',_pp,'nb-kri')}
+    ${ni('pabat','🎗️','ABAT',_pp,'nb-abat')}
+    ${ni('ppenutup','📌','Penutup',_pp)}
+    ${ni('plap','📄','Cetak Laporan',_pp)}
+    ${isAdmin?`<div class="sb-sec">Admin</div>${ni('ppengaturan','⚙️','Pengaturan',_pp)}${ni('pakun','👥','Kelola Akun',_pp)}`:''}
+    <div class="sb-bot"><div class="ver">SIMKES Tambora v4.1 · 2026</div></div>`;
+  updPer(); renderP(_pp);
+}
+function ni(page,ic,lbl,cur,bid=''){
+  return`<div class="ni${cur===page?' active':''}" onclick="renderP('${page}')"><span class="ni-ic">${ic}</span>${lbl}${bid?`<span class="ni-bd" id="${bid}">0</span>`:''}</div>`;
+}
+function renderP(pg){
+  _pp=pg; buildSbPen(); updPer();
+  if(pg==='pdash')pDash();
+  else if(pg==='platar')pLatar();
+  else if(pg==='ppen')pPen();
+  else if(pg==='pkrisis')pKrisis();
+  else if(pg==='pabat')pAbat();
+  else if(pg==='ppenutup')pPenutup();
+  else if(pg==='plap')pLap();
+  else if(pg==='ppengaturan')pPengaturan();
+  else if(pg==='pakun')pAkun();
+}
+
+// ═══════════════════════════════════════════════
+// PENYULUHAN DASHBOARD
+// ═══════════════════════════════════════════════
+function pDash(){
+  const d=gPen();const pen=d.pen||[];
+  const kri=[...(d.krisis.pra||[]),...(d.krisis.saat||[]),...(d.krisis.pasca||[])];
+  const abatN=(d.abat.hiv||[]).length+(d.abat.kespro||[]).length+(d.abat.napza||[]).length;
+  const tw=TWS.find(t=>t.k===S.tw);
+  const tF=pen.reduce((s,r)=>s+r.freq,0),tP=pen.reduce((s,r)=>s+r.mj+r.kia+r.upl,0);
+  mc().innerHTML=`
+  <div class="ph"><div><h2>Dashboard Penyuluhan</h2><p>${S.user.unit} · ${tw?.l}</p></div>
+  <div class="pa no-print"><button class="btn btn-primary" onclick="renderP('ppen')">➕ Input</button><button class="btn btn-teal" onclick="renderP('plap')">📄 Cetak Laporan</button></div></div>
+  <div class="sg">
+    <div class="sc c1"><div class="sc-ico">📋</div><div class="sc-val">${pen.length}</div><div class="sc-lbl">Jenis Materi</div></div>
+    <div class="sc c2"><div class="sc-ico">🔁</div><div class="sc-val">${tF}</div><div class="sc-lbl">Total Frekuensi</div></div>
+    <div class="sc c3"><div class="sc-ico">👥</div><div class="sc-val">${tP.toLocaleString()}</div><div class="sc-lbl">Total Peserta</div></div>
+    <div class="sc c4"><div class="sc-ico">⚠️</div><div class="sc-val">${kri.length}</div><div class="sc-lbl">Data Krisis</div></div>
+    <div class="sc c5"><div class="sc-ico">🎗️</div><div class="sc-val">${abatN}</div><div class="sc-lbl">Data ABAT</div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+    <div class="panel"><div class="ph2"><h3>📌 Top Materi</h3></div><div class="pb">
+      ${pen.length?[...pen].sort((a,b)=>b.freq-a.freq).slice(0,8).map(r=>{const mx=pen.reduce((m,x)=>Math.max(m,x.freq),1);return`<div style="margin-bottom:.45rem"><div style="display:flex;justify-content:space-between;font-size:.73rem;margin-bottom:.12rem"><span>${r.materi}</span><b>${r.freq}x</b></div><div style="background:#EEF4F8;border-radius:3px;height:6px"><div style="background:var(--blue);border-radius:3px;height:6px;width:${Math.round(r.freq/mx*100)}%"></div></div></div>`;}).join(''):'<div style="text-align:center;color:var(--muted);padding:1.5rem">Belum ada data</div>'}
+    </div></div>
+    <div class="panel"><div class="ph2"><h3>⚠️ Krisis</h3></div><div class="pb">
+      ${kri.length?kri.slice(0,8).map(r=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:.26rem 0;border-bottom:1px solid #EEF2F7;font-size:.76rem"><span><span class="badge b-orange" style="margin-right:.28rem">${r.jenis}</span>${r.materi}</span><b>${r.freq}x</b></div>`).join(''):'<div style="text-align:center;color:var(--muted);padding:1.5rem">Belum ada data</div>'}
+    </div></div>
+  </div>`;
+  updBadgesPen();
+}
+function updBadgesPen(){
+  const d=gPen();
+  const set=(id,v)=>{const el=$(id);if(el)el.textContent=v;};
+  set('nb-pen',(d.pen||[]).length);
+  set('nb-kri',(d.krisis.pra||[]).length+(d.krisis.saat||[]).length+(d.krisis.pasca||[]).length);
+  set('nb-abat',(d.abat.hiv||[]).length+(d.abat.kespro||[]).length+(d.abat.napza||[]).length);
+}
+
+// ═══════════════════════════════════════════════
+// PENYULUHAN LATAR BELAKANG
+// ═══════════════════════════════════════════════
+function pLatar(){
+  const d=gPen().latar;
+  mc().innerHTML=`<div class="ph"><div><h2>Latar Belakang & Tujuan</h2></div></div>
+  <div class="panel"><div class="ph2"><h3>📝 Isi Latar Belakang</h3></div><div class="pb">
+    <div class="fg2">
+      <div class="ff full"><label>Gambaran Umum Wilayah</label><textarea id="lb-g" rows="5">${e(d.gambaran)}</textarea></div>
+      <div class="ff full"><label>Permasalahan Kesehatan Prioritas</label><textarea id="lb-m" rows="5">${e(d.masalah)}</textarea></div>
+      <div class="ff full"><label>Tujuan Kegiatan (pisahkan baris untuk poin-poin)</label><textarea id="lb-t" rows="4">${e(d.tujuan)}</textarea></div>
+    </div>
+    <div class="form-foot"><button class="btn btn-primary" onclick="saveLatar()">💾 Simpan</button></div>
+  </div></div>`;
+}
+function saveLatar(){const d=gPen();d.latar={gambaran:vv('lb-g'),masalah:vv('lb-m'),tujuan:vv('lb-t')};sPen(d);toast('✅ Disimpan');}
+
+// ═══════════════════════════════════════════════
+// PENYULUHAN MATERI + FOTO
+// ═══════════════════════════════════════════════
+function pPen(){
+  const d=gPen();const pen=d.pen||[];const can=S.user.role!=='viewer';
+  const tF=pen.reduce((s,r)=>s+r.freq,0),tMj=pen.reduce((s,r)=>s+r.mj,0),tKia=pen.reduce((s,r)=>s+r.kia,0),tUpl=pen.reduce((s,r)=>s+r.upl,0);
+  mc().innerHTML=`
+  <div class="ph"><div><h2>Penyuluhan Kesehatan Masyarakat</h2><p>Materi, frekuensi, peserta & dokumentasi</p></div>
+  <div class="pa no-print">${can?`<button class="btn btn-primary" onclick="openPenMod()">➕ Tambah Materi</button>`:''}</div></div>
+  <div class="panel"><div class="ph2"><h3>📋 Daftar Materi</h3></div><div class="pb p0">
+    <div class="tw"><table class="ut">
+      <thead><tr><th>#</th><th>Materi Edukasi</th><th>Frek.</th><th>Kl.Manajemen</th><th>Kl.KIA</th><th>Kl.UPL</th><th>Total</th><th>📷 Foto</th>${can?'<th class="no-print">Aksi</th>':''}</tr></thead>
+      <tbody>${pen.length?pen.map((r,i)=>`<tr>
+        <td>${i+1}</td>
+        <td><b>${r.materi}</b>${r.analisis?`<br><small style="color:var(--muted)">${r.analisis.slice(0,70)}${r.analisis.length>70?'…':''}</small>`:''}</td>
+        <td class="tc">${r.freq}</td><td class="tc">${r.mj}</td><td class="tc">${r.kia}</td><td class="tc">${r.upl}</td><td class="tc"><b>${r.mj+r.kia+r.upl}</b></td>
+        <td class="tc">
+          <span class="badge ${fotoCnt(r.fotos)>=4?'b-green':'b-orange'}">${fotoCnt(r.fotos)}/4</span>
+          <button class="btn btn-outline btn-sm no-print" style="margin-left:.2rem" onclick="openFotoModal('pen-mat',${i})">📷</button>
+        </td>
+        ${can?`<td class="no-print" style="white-space:nowrap">
+          <button class="btn btn-outline btn-sm" onclick="openPenMod(${i})">✏️</button>
+          <button class="btn btn-danger btn-sm" style="margin-left:.2rem" onclick="delPen(${i})">🗑️</button>
+        </td>`:''}
+      </tr>`).join(''):`<tr><td colspan="9" style="text-align:center;color:#888;font-style:italic;padding:1.5rem">Belum ada materi.</td></tr>`}</tbody>
+      <tfoot><tr><td colspan="2" style="text-align:right;padding:.44rem .68rem">Total</td><td class="tc">${tF}</td><td class="tc">${tMj}</td><td class="tc">${tKia}</td><td class="tc">${tUpl}</td><td class="tc"><b>${tMj+tKia+tUpl}</b></td><td></td>${can?'<td></td>':''}</tr></tfoot>
+    </table></div>
+  </div></div>`;
+  updBadgesPen();
+}
+
+function openPenMod(idx=null){
+  const d=gPen();const r=idx!==null?d.pen[idx]:null;
+  _tmpF=(r?.fotos||[null,null,null,null]).slice();
+  openModal(idx!==null?'Edit Materi':'Tambah Materi Penyuluhan',`
+    <div class="fg2">
+      <div class="ff full"><label>Materi Edukasi *</label><input type="text" id="mp-m" value="${e(r?.materi||'')}"></div>
+      <div class="ff"><label>Frekuensi *</label><input type="number" id="mp-f" value="${r?.freq||''}" min="1"></div>
+      <div class="ff"><label>Kl. Manajemen</label><input type="number" id="mp-mj" value="${r?.mj||0}" min="0"></div>
+      <div class="ff"><label>Kl. KIA</label><input type="number" id="mp-kia" value="${r?.kia||0}" min="0"></div>
+      <div class="ff"><label>Kl. UPL</label><input type="number" id="mp-upl" value="${r?.upl||0}" min="0"></div>
+      <div class="ff full"><label>Analisis / Keterangan</label><textarea id="mp-an" rows="2">${e(r?.analisis||'')}</textarea></div>
+      <div class="ff full"><label>📷 Dokumentasi Foto (minimal 4)</label>${fotoUploadHtml()}</div>
+    </div>`,
+  `<button class="btn btn-ghost" onclick="closeModal()">Batal</button>
+   <button class="btn btn-primary" onclick="savePenMod(${idx})">💾 Simpan</button>`);
+}
+function savePenMod(idx){
+  const materi=vv('mp-m').trim();if(!materi||!vv('mp-f')){toast('⚠️ Materi dan frekuensi wajib');return;}
+  const d=gPen();
+  const oldF=(idx!==null&&d.pen[idx])?d.pen[idx].fotos||[]:[];
+  const fotos=_tmpF.map((v,i)=>v!==null?v:(oldF[i]||null));
+  const rec={materi,freq:+vv('mp-f'),mj:+vv('mp-mj')||0,kia:+vv('mp-kia')||0,upl:+vv('mp-upl')||0,analisis:vv('mp-an'),fotos};
+  if(idx!==null)d.pen[idx]=rec;else d.pen.push(rec);
+  sPen(d);closeModal();pPen();toast('✅ Disimpan');
+}
+function delPen(i){if(!confirm('Hapus?'))return;const d=gPen();d.pen.splice(i,1);sPen(d);pPen();toast('🗑️ Dihapus');}
+
+// ═══════════════════════════════════════════════
+// PENYULUHAN KRISIS + FOTO
+// ═══════════════════════════════════════════════
+function pKrisis(){
+  const can=S.user.role!=='viewer';
+  mc().innerHTML=`
+  <div class="ph"><div><h2>Komunikasi Risiko & Krisis</h2></div>
+  <div class="pa no-print">${can?`<button class="btn btn-primary" onclick="openKriMod('pra')">➕ Pra-Krisis</button><button class="btn btn-outline" onclick="openKriMod('saat')">➕ Saat Krisis</button><button class="btn btn-ghost" onclick="openKriMod('pasca')">➕ Pasca-Krisis</button>`:''}</div></div>
+  ${kriSec('pra','🔶 Edukasi Pra-Krisis')}
+  ${kriSec('saat','🔴 Edukasi Saat Krisis')}
+  ${kriSec('pasca','🟢 Edukasi Pasca-Krisis')}`;
+}
+function kriSec(fase,label){
+  const rows=gPen().krisis[fase]||[];const can=S.user.role!=='viewer';
+  return`<div class="panel"><div class="ph2"><h3>${label}</h3>${can?`<button class="btn btn-outline btn-sm no-print" onclick="openKriMod('${fase}')">➕</button>`:''}</div>
+  <div class="pb p0"><div class="tw"><table class="ut">
+    <thead><tr><th>#</th><th>Jenis Krisis</th><th>Materi</th><th>Frek.</th><th>Kl.Manajemen</th><th>Kl.KIA</th><th>Kl.UPL</th><th>Total</th><th>📷</th>${can?'<th class="no-print">Aksi</th>':''}</tr></thead>
+    <tbody>${rows.length?rows.map((r,i)=>`<tr>
+      <td>${i+1}</td><td>${r.jenis}</td><td>${r.materi}</td>
+      <td class="tc">${r.freq}</td><td class="tc">${r.mj}</td><td class="tc">${r.kia}</td><td class="tc">${r.upl}</td><td class="tc"><b>${r.mj+r.kia+r.upl}</b></td>
+      <td class="tc"><span class="badge ${fotoCnt(r.fotos)>=4?'b-green':'b-orange'}">${fotoCnt(r.fotos)}/4</span>
+        <button class="btn btn-outline btn-sm no-print" style="margin-left:.2rem" onclick="openFotoModal('kri-${fase}',${i})">📷</button></td>
+      ${can?`<td class="no-print" style="white-space:nowrap"><button class="btn btn-outline btn-sm" onclick="openKriMod('${fase}',${i})">✏️</button><button class="btn btn-danger btn-sm" style="margin-left:.18rem" onclick="delKri('${fase}',${i})">🗑️</button></td>`:''}
+    </tr>`).join(''):`<tr><td colspan="10" style="text-align:center;color:#888;font-style:italic;padding:1rem">Belum ada data.</td></tr>`}</tbody>
+  </table></div></div></div>`;
+}
+function openKriMod(fase,idx=null){
+  const d=gPen();const r=idx!==null?d.krisis[fase][idx]:null;
+  const fl={pra:'Pra-Krisis',saat:'Saat Krisis',pasca:'Pasca-Krisis'}[fase];
+  _tmpF=(r?.fotos||[null,null,null,null]).slice();
+  openModal(`${idx!==null?'Edit':'Tambah'} Edukasi ${fl}`,`
+    <div class="fg2">
+      <div class="ff"><label>Jenis Krisis *</label><select id="mk-j">${['Banjir','Kebakaran','Kewaspadaan DBD','Wabah/KLB','Gempa/Bencana','Lainnya'].map(j=>`<option ${r?.jenis===j?'selected':''}>${j}</option>`).join('')}</select></div>
+      <div class="ff"><label>Fase</label><input value="${fl}" readonly style="background:#EEF2F7"></div>
+      <div class="ff full"><label>Materi Edukasi *</label><input type="text" id="mk-m" value="${e(r?.materi||'')}"></div>
+      <div class="ff"><label>Frekuensi *</label><input type="number" id="mk-f" value="${r?.freq||''}" min="1"></div>
+      <div class="ff"><label>Kl. Manajemen</label><input type="number" id="mk-mj" value="${r?.mj||0}" min="0"></div>
+      <div class="ff"><label>Kl. KIA</label><input type="number" id="mk-kia" value="${r?.kia||0}" min="0"></div>
+      <div class="ff"><label>Kl. UPL</label><input type="number" id="mk-upl" value="${r?.upl||0}" min="0"></div>
+      <div class="ff full"><label>Analisis</label><textarea id="mk-an" rows="2">${e(r?.analisis||'')}</textarea></div>
+      <div class="ff full"><label>📷 Dokumentasi Foto (minimal 4)</label>${fotoUploadHtml()}</div>
+    </div>`,
+  `<button class="btn btn-ghost" onclick="closeModal()">Batal</button>
+   <button class="btn btn-primary" onclick="saveKriMod('${fase}',${idx})">💾 Simpan</button>`);
+}
+function saveKriMod(fase,idx){
+  if(!vv('mk-j')||!vv('mk-m')||!vv('mk-f')){toast('⚠️ Lengkapi field wajib');return;}
+  const d=gPen();if(!d.krisis[fase])d.krisis[fase]=[];
+  const oldF=(idx!==null&&d.krisis[fase][idx])?d.krisis[fase][idx].fotos||[]:[];
+  const fotos=_tmpF.map((v,i)=>v!==null?v:(oldF[i]||null));
+  const rec={jenis:vv('mk-j'),materi:vv('mk-m'),freq:+vv('mk-f'),mj:+vv('mk-mj')||0,kia:+vv('mk-kia')||0,upl:+vv('mk-upl')||0,analisis:vv('mk-an'),fotos};
+  if(idx!==null)d.krisis[fase][idx]=rec;else d.krisis[fase].push(rec);
+  sPen(d);closeModal();pKrisis();updBadgesPen();toast('✅ Disimpan');
+}
+function delKri(fase,i){if(!confirm('Hapus?'))return;const d=gPen();d.krisis[fase].splice(i,1);sPen(d);pKrisis();updBadgesPen();toast('🗑️ Dihapus');}
+
+// ═══════════════════════════════════════════════
+// PENYULUHAN ABAT + FOTO
+// ═══════════════════════════════════════════════
+function pAbat(){
+  const can=S.user.role!=='viewer';
+  mc().innerHTML=`<div class="ph"><div><h2>Penyuluhan ABAT</h2><p>HIV/AIDS · Kesehatan Reproduksi · NAPZA</p></div>
+  <div class="pa no-print">${can?`<button class="btn btn-primary" onclick="openAbatMod('hiv')">➕ HIV/AIDS</button><button class="btn btn-outline" onclick="openAbatMod('kespro')">➕ Kespro</button><button class="btn btn-ghost" onclick="openAbatMod('napza')">➕ NAPZA</button>`:''}</div></div>
+  ${abatSec('hiv','🎗️ HIV/AIDS')}${abatSec('kespro','🩺 Kesehatan Reproduksi')}${abatSec('napza','💊 NAPZA')}`;
+  updBadgesPen();
+}
+function abatSec(type,label){
+  const rows=gPen().abat[type]||[];const can=S.user.role!=='viewer';
+  return`<div class="panel"><div class="ph2"><h3>${label}</h3>${can?`<button class="btn btn-outline btn-sm no-print" onclick="openAbatMod('${type}')">➕</button>`:''}</div>
+  <div class="pb p0"><div class="tw"><table class="ut">
+    <thead><tr><th>#</th><th>Sasaran</th><th>Tanggal</th><th>Peserta</th><th>Frek.</th><th>Segmentasi</th><th>📷</th>${can?'<th class="no-print">Aksi</th>':''}</tr></thead>
+    <tbody>${rows.length?rows.map((r,i)=>`<tr>
+      <td>${i+1}</td><td>${r.sasaran}</td><td>${r.tgl||'-'}</td><td class="tc">${r.peserta}</td><td class="tc">${r.freq}</td>
+      <td><small>${[r.pengetahuan?'Pengetahuan':'',r.persepsi?'Persepsi':'',r.perilaku?'Perilaku':'',r.stigma?'Anti-Stigma':''].filter(Boolean).join(', ')||'-'}</small></td>
+      <td class="tc"><span class="badge ${fotoCnt(r.fotos)>=4?'b-green':'b-orange'}">${fotoCnt(r.fotos)}/4</span>
+        <button class="btn btn-outline btn-sm no-print" style="margin-left:.2rem" onclick="openFotoModal('abat-${type}',${i})">📷</button></td>
+      ${can?`<td class="no-print" style="white-space:nowrap"><button class="btn btn-outline btn-sm" onclick="openAbatMod('${type}',${i})">✏️</button><button class="btn btn-danger btn-sm" style="margin-left:.18rem" onclick="delAbat('${type}',${i})">🗑️</button></td>`:''}
+    </tr>`).join(''):`<tr><td colspan="8" style="text-align:center;color:#888;font-style:italic;padding:1rem">Belum ada data.</td></tr>`}</tbody>
+  </table></div></div></div>`;
+}
+function openAbatMod(type,idx=null){
+  const d=gPen();const r=idx!==null?d.abat[type][idx]:null;
+  const tn={'hiv':'HIV/AIDS','kespro':'Kesehatan Reproduksi','napza':'NAPZA'}[type];
+  _tmpF=(r?.fotos||[null,null,null,null]).slice();
+  openModal(`${idx!==null?'Edit':'Tambah'} ABAT – ${tn}`,`
+    <div class="fg2">
+      <div class="ff full"><label>Sasaran (Sekolah/Lembaga) *</label><input type="text" id="ab-s" value="${e(r?.sasaran||'')}"></div>
+      <div class="ff"><label>Tanggal</label><input type="date" id="ab-t" value="${r?.tgl||''}"></div>
+      <div class="ff"><label>Jumlah Peserta</label><input type="number" id="ab-p" value="${r?.peserta||0}" min="0"></div>
+      <div class="ff"><label>Frekuensi</label><input type="number" id="ab-f" value="${r?.freq||1}" min="1"></div>
+      <div class="ff full"><label>Segmentasi Penyuluhan</label>
+        <div style="display:flex;gap:.75rem;flex-wrap:wrap;margin-top:.3rem">
+          <label style="display:flex;align-items:center;gap:.35rem;font-size:.8rem"><input type="checkbox" id="ab-pen" ${r?.pengetahuan?'checked':''}> Pengetahuan</label>
+          <label style="display:flex;align-items:center;gap:.35rem;font-size:.8rem"><input type="checkbox" id="ab-per" ${r?.persepsi?'checked':''}> Persepsi</label>
+          <label style="display:flex;align-items:center;gap:.35rem;font-size:.8rem"><input type="checkbox" id="ab-pri" ${r?.perilaku?'checked':''}> Perilaku Pencegahan</label>
+          <label style="display:flex;align-items:center;gap:.35rem;font-size:.8rem"><input type="checkbox" id="ab-sti" ${r?.stigma?'checked':''}> Penghilangan Stigma</label>
+        </div>
+      </div>
+      <div class="ff full"><label>Hasil Pre-test → Post-test / Deskripsi</label><textarea id="ab-h" rows="3">${e(r?.hasil||'')}</textarea></div>
+      <div class="ff full"><label>Keterangan</label><textarea id="ab-k" rows="2">${e(r?.ket||'')}</textarea></div>
+      <div class="ff full"><label>📷 Dokumentasi Foto (minimal 4)</label>${fotoUploadHtml()}</div>
+    </div>`,
+  `<button class="btn btn-ghost" onclick="closeModal()">Batal</button>
+   <button class="btn btn-primary" onclick="saveAbatMod('${type}',${idx})">💾 Simpan</button>`);
+}
+function saveAbatMod(type,idx){
+  if(!vv('ab-s')){toast('⚠️ Sasaran wajib');return;}
+  const d=gPen();if(!d.abat[type])d.abat[type]=[];
+  const oldF=(idx!==null&&d.abat[type][idx])?d.abat[type][idx].fotos||[]:[];
+  const fotos=_tmpF.map((v,i)=>v!==null?v:(oldF[i]||null));
+  const rec={sasaran:vv('ab-s'),tgl:vv('ab-t'),peserta:+vv('ab-p')||0,freq:+vv('ab-f')||1,pengetahuan:$('ab-pen').checked,persepsi:$('ab-per').checked,perilaku:$('ab-pri').checked,stigma:$('ab-sti').checked,hasil:vv('ab-h'),ket:vv('ab-k'),fotos};
+  if(idx!==null)d.abat[type][idx]=rec;else d.abat[type].push(rec);
+  sPen(d);closeModal();pAbat();toast('✅ Disimpan');
+}
+function delAbat(type,i){if(!confirm('Hapus?'))return;const d=gPen();d.abat[type].splice(i,1);sPen(d);pAbat();toast('🗑️ Dihapus');}
+
+// ═══════════════════════════════════════════════
+// PENUTUP
+// ═══════════════════════════════════════════════
+function pPenutup(){
+  const d=gPen().penutup;
+  mc().innerHTML=`<div class="ph"><div><h2>Penutup</h2></div></div>
+  <div class="panel"><div class="ph2"><h3>📌 Kesimpulan, Kendala & Evaluasi</h3></div><div class="pb">
+    <div class="fg2">
+      <div class="ff full"><label>Kesimpulan</label><textarea id="pt-k" rows="4">${e(d.kesimpulan)}</textarea></div>
+      <div class="ff full"><label>Kendala</label><textarea id="pt-kd" rows="4">${e(d.kendala)}</textarea></div>
+      <div class="ff full"><label>Evaluasi & Tindak Lanjut</label><textarea id="pt-e" rows="4">${e(d.evaluasi)}</textarea></div>
+      <div class="ff"><label>Tanggal Laporan</label><input type="date" id="pt-t" value="${d.tgl||''}"></div>
+    </div>
+    <div class="form-foot"><button class="btn btn-primary" onclick="savePenutup()">💾 Simpan</button></div>
+  </div></div>`;
+}
+function savePenutup(){const d=gPen();d.penutup={kesimpulan:vv('pt-k'),kendala:vv('pt-kd'),evaluasi:vv('pt-e'),tgl:vv('pt-t')};sPen(d);toast('✅ Disimpan');}
+
+// ═══════════════════════════════════════════════
+// PENGATURAN
+// ═══════════════════════════════════════════════
+function pPengaturan(){
+  mc().innerHTML=`<div class="ph"><div><h2>Pengaturan</h2><p>Identitas kepala puskesmas pada laporan</p></div></div>
+  <div class="panel"><div class="ph2"><h3>⚙️ Kepala Puskesmas</h3></div><div class="pb">
+    <div class="fg2">
+      <div class="ff full"><label>Nama Kepala Puskesmas</label><input type="text" id="kp-n" value="${e(getKapus())}"></div>
+      <div class="ff full"><label>NIP</label><input type="text" id="kp-nip" value="${e(getKapusNip())}"></div>
+    </div>
+    <div class="form-foot"><button class="btn btn-primary" onclick="savePengaturan()">💾 Simpan</button></div>
+  </div></div>`;
+}
+function savePengaturan(){const n=vv('kp-n').trim();if(!n){toast('⚠️ Nama wajib diisi');return;}setKapus(n,vv('kp-nip'));toast('✅ Pengaturan disimpan');}
+
+// ═══════════════════════════════════════════════
+// LAPORAN PENYULUHAN CETAK
+// ═══════════════════════════════════════════════
+function pLap(){
+  mc().innerHTML=`<div class="ph"><div><h2>Cetak Laporan Penyuluhan</h2><p>Format resmi Lampiran I – Puskesmas Tambora</p></div>
+  <div class="pa no-print">
+    <button class="btn btn-ghost" onclick="expPen()">⬇️ Ekspor</button>
+    <label class="btn btn-ghost" style="cursor:pointer">📂 Impor<input type="file" accept=".json" onchange="impPen(event)" style="display:none"></label>
+    <button class="btn btn-teal" onclick="window.print()">🖨️ Cetak / PDF</button>
+  </div></div>
+  <div id="lap-pen-root"></div>`;
+  buildLapPen();
+}
+function buildLapPen(){
+  const d=gPen();const tw=TWS.find(t=>t.k===S.tw);
+  const pen=d.pen||[];const kri=d.krisis||{pra:[],saat:[],pasca:[]};
+  const abat=d.abat||{hiv:[],kespro:[],napza:[]};
+  const latar=d.latar||{};const pt=d.penutup||{};
+  const kapus=getKapus();const kapusNip=getKapusNip();
+  const tglCetak=pt.tgl?new Date(pt.tgl).toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'}):tw?.end||'';
+  const gl=s=>(s||'').split('\n');
+  const tF=pen.reduce((s,r)=>s+r.freq,0);
+  const tMj=pen.reduce((s,r)=>s+r.mj,0),tKia=pen.reduce((s,r)=>s+r.kia,0),tUpl=pen.reduce((s,r)=>s+r.upl,0);
+
+  function kriTblFrek(data,jdl){
+    if(!data||!data.length)return`<p class="pars"><i>Tidak ada data ${jdl.toLowerCase()}.</i></p>`;
+    return`<table class="lt"><caption style="text-align:left;font-weight:700;padding:.3rem 0;font-size:.78rem">${jdl}</caption>
+    <thead><tr><th>No.</th><th>Jenis Krisis</th><th>Materi Edukasi</th><th>Jumlah Frekuensi</th></tr></thead>
+    <tbody>${data.map((r,i)=>`<tr><td class="tc">${i+1}</td><td>${r.jenis}</td><td>${r.materi}${r.analisis?`<br><small style="color:#555">${r.analisis}</small>`:''}</td><td class="tc">${r.freq}</td></tr>`).join('')}</tbody>
+    <tfoot><tr><td colspan="3" style="text-align:right;padding:.32rem .5rem">Total</td><td class="tc">${data.reduce((s,r)=>s+r.freq,0)}</td></tr></tfoot></table>`;
+  }
+  function kriTblPeserta(data,jdl){
+    if(!data||!data.length)return'';
+    const tot=r=>r.mj+r.kia+r.upl;
+    return`<table class="lt"><caption style="text-align:left;font-weight:700;padding:.3rem 0;font-size:.78rem">Jumlah Peserta ${jdl}</caption>
+    <thead><tr><th>No.</th><th>Materi Edukasi</th><th>Klaster Manajemen</th><th>Klaster KIA</th><th>Klaster UPL</th><th>Total</th></tr></thead>
+    <tbody>${data.map((r,i)=>`<tr><td class="tc">${i+1}</td><td>${r.materi}</td><td class="tc">${r.mj}</td><td class="tc">${r.kia}</td><td class="tc">${r.upl}</td><td class="tc"><b>${tot(r)}</b></td></tr>`).join('')}</tbody>
+    <tfoot><tr><td colspan="2" style="text-align:right;padding:.32rem .5rem">Total</td><td class="tc">${data.reduce((s,r)=>s+r.mj,0)}</td><td class="tc">${data.reduce((s,r)=>s+r.kia,0)}</td><td class="tc">${data.reduce((s,r)=>s+r.upl,0)}</td><td class="tc"><b>${data.reduce((s,r)=>s+tot(r),0)}</b></td></tr></tfoot></table>`;
+  }
+  function abatSeksi(type,label,no){
+    const rows=abat[type]||[];
+    if(!rows.length)return`<div class="subbab">${no}. ${label}</div><p class="pars"><i>Belum dilaksanakan pada periode ini.</i></p>`;
+    return`<div class="subbab">${no}. ${label}</div>
+    <table class="lt"><thead><tr><th>No.</th><th>Sasaran</th><th>Jumlah Peserta</th><th>Jumlah Frekuensi</th></tr></thead>
+    <tbody>${rows.map((r,i)=>`<tr><td class="tc">${i+1}</td><td>${r.sasaran}</td><td class="tc">${r.peserta}</td><td class="tc">${r.freq}</td></tr>`).join('')}</tbody>
+    <tfoot><tr><td colspan="2" style="text-align:right;padding:.32rem .5rem">Total</td><td class="tc">${rows.reduce((s,r)=>s+r.peserta,0)}</td><td class="tc">${rows.reduce((s,r)=>s+r.freq,0)}</td></tr></tfoot></table>
+    ${rows.map(r=>r.hasil?`<p class="pars"><b>${r.sasaran}:</b> ${r.hasil}</p>`:'').join('')}`;
+  }
+  function fotoSec(items,label){
+    const fotos=[];
+    items.forEach(r=>{(r.fotos||[]).forEach(f=>{if(f&&fotos.length<8)fotos.push(f);});});
+    if(!fotos.length)return`<div class="subbab" style="margin-top:.8rem">${label}</div><p class="pars"><i>Belum ada foto dokumentasi.</i></p>`;
+    return`<div class="subbab" style="margin-top:.8rem">${label}</div>
+    <div class="foto-grid-print">${fotos.map((src,i)=>`<div class="fg-box"><img src="${src}" class="fg-img"><div class="fg-cap">Dokumentasi ${i+1}</div></div>`).join('')}</div>`;
+  }
+
+  $('lap-pen-root').innerHTML=`<div class="lap-root">
+  <div class="kop"><div class="kop-logo">🏥</div><div class="kop-text"><div class="k1">PEMERINTAH DAERAH KHUSUS IBUKOTA JAKARTA</div><div class="k1">DINAS KESEHATAN SUKU DINAS KESEHATAN KOTA ADMINISTRASI JAKARTA BARAT</div><div class="k2">PUSAT KESEHATAN MASYARAKAT TAMBORA</div><div class="k3">Jalan Krendang Utara No. 4, Tambora, Jakarta Barat, DKI Jakarta 11260</div><div class="k4">Telepon 021-6313651, 021-6318822 | Faksimile: 021-6318822 | www.puskesmastambora.com</div></div></div>
+  <div class="lt-block"><div class="lt1">LAPORAN PENGELOLAAN PELAYANAN PROMOSI KESEHATAN</div><div>PENYULUHAN KESEHATAN KEPADA MASYARAKAT</div><div>PUSKESMAS TAMBORA</div><div>${(tw?.l||'').toUpperCase()}</div></div>
+
+  <div class="bab">1.1 Latar Belakang</div>
+  <div class="subbab">1.1. Dasar Hukum</div>
+  <ul class="lap-list"><li>Undang-Undang Nomor 17 Tahun 2023 tentang Kesehatan.</li><li>Peraturan Presiden Nomor 72 Tahun 2021 tentang Percepatan Penurunan Stunting.</li><li>Peraturan Menteri Kesehatan Nomor 74 Tahun 2015 tentang Upaya Peningkatan Kesehatan dan Pencegahan Penyakit.</li><li>Peraturan Menteri Kesehatan Nomor 67 Tahun 2016 tentang Penanggulangan Tuberkulosis.</li><li>Peraturan Menteri Kesehatan Nomor 21 Tahun 2021 tentang Penyelenggaraan Pelayanan Kesehatan Masa Sebelum Hamil, Masa Hamil, Persalinan, dan Masa Sesudah Melahirkan.</li><li>Peraturan Menteri Kesehatan Nomor 2 Tahun 2023 tentang Kesehatan Lingkungan.</li></ul>
+  <div class="subbab">1.2. Gambaran Umum</div>
+  ${gl(latar.gambaran||'').map(l=>`<p class="pars">${l||'&nbsp;'}</p>`).join('')}
+  ${gl(latar.masalah||'').filter(l=>l.trim()).length?gl(latar.masalah).map(l=>`<p class="pars">${l||'&nbsp;'}</p>`).join(''):''}
+
+  <div class="bab">2.1 Maksud, Tujuan, dan Pelaksanaan</div>
+  <div class="subbab">2.1. Maksud</div><p class="pars">Menanamkan budaya hidup sehat dan mandiri, sehingga warga mampu mengenali risiko kesehatan di sekitarnya dan secara sukarela mengubah perilaku demi meningkatkan kualitas hidup sehat.</p>
+  <div class="subbab">2.2. Tujuan</div>
+  ${gl(latar.tujuan||'').filter(l=>l.trim()).length?`<ul class="lap-list">${gl(latar.tujuan).filter(l=>l.trim()).map(l=>`<li>${l.replace(/^[-•]\s*/,'')}</li>`).join('')}</ul>`:'<p class="pars"><i>Tujuan belum diisi.</i></p>'}
+  <div class="subbab">2.3. Periode Pelaksanaan</div><p class="pars">Kegiatan dilaksanakan selama 3 (tiga) bulan (${tw?.s||''}), terhitung sejak ${tw?.rng||''} Tahun ${S.tw?.slice(-4)||''}.</p>
+
+  <div class="bab">3.1 Penyuluhan Edukasi Kesehatan Masyarakat</div>
+  <div class="subbab">3.1. Jumlah Frekuensi</div>
+  <p class="pars">Berikut adalah 10 materi edukasi dengan frekuensi terbanyak yang dilaksanakan selama periode ${tw?.s||''}.</p>
+  <table class="lt"><thead><tr><th>No.</th><th>Materi Edukasi Kesehatan Masyarakat</th><th>Jumlah Frekuensi</th></tr></thead>
+  <tbody>${pen.length?[...pen].sort((a,b)=>b.freq-a.freq).map((r,i)=>`<tr><td class="tc">${i+1}</td><td>${r.materi}${r.analisis?`<br><small style="color:#555">${r.analisis}</small>`:''}</td><td class="tc">${r.freq}</td></tr>`).join(''):'<tr><td colspan="3" style="text-align:center;font-style:italic;color:#888">Belum ada data</td></tr>'}</tbody>
+  ${pen.length?`<tfoot><tr><td colspan="2" style="text-align:right;padding:.32rem .5rem">Total Frekuensi</td><td class="tc"><b>${tF}</b></td></tr></tfoot>`:''}</table>
+  <div class="subbab">3.2. Jumlah Peserta</div>
+  <table class="lt"><thead><tr><th>No.</th><th>Materi Edukasi Kesehatan Masyarakat</th><th>Klaster Manajemen</th><th>Klaster KIA</th><th>Klaster UPL</th><th>Total</th></tr></thead>
+  <tbody>${pen.length?pen.map((r,i)=>`<tr><td class="tc">${i+1}</td><td>${r.materi}</td><td class="tc">${r.mj}</td><td class="tc">${r.kia}</td><td class="tc">${r.upl}</td><td class="tc"><b>${r.mj+r.kia+r.upl}</b></td></tr>`).join(''):'<tr><td colspan="6" style="text-align:center;font-style:italic;color:#888">Belum ada data</td></tr>'}</tbody>
+  ${pen.length?`<tfoot><tr><td colspan="2" style="text-align:right;padding:.32rem .5rem">Total</td><td class="tc">${tMj}</td><td class="tc">${tKia}</td><td class="tc">${tUpl}</td><td class="tc"><b>${tMj+tKia+tUpl}</b></td></tr></tfoot>`:''}</table>
+
+  <div class="bab">4.1 Penyuluhan Komunikasi Risiko dan Krisis Kesehatan</div>
+  <div class="subbab">4.1. Jumlah Frekuensi</div>
+  ${kriTblFrek(kri.pra||[],'Tabel Materi Edukasi Pra-Krisis')}
+  ${kriTblFrek(kri.saat||[],'Tabel Materi Edukasi Saat Krisis')}
+  ${kriTblFrek(kri.pasca||[],'Tabel Materi Edukasi Pasca-Krisis')}
+  <div class="subbab">4.2. Jumlah Peserta</div>
+  ${kriTblPeserta(kri.pra||[],'Pra-Krisis')}
+  ${kriTblPeserta(kri.saat||[],'Saat Krisis')}
+  ${kriTblPeserta(kri.pasca||[],'Pasca-Krisis')}
+
+  <div class="bab">5.1 Penyuluhan Aku Bangga Aku Tahu (ABAT)</div>
+  ${abatSeksi('hiv','HIV/AIDS','5.1')}
+  ${abatSeksi('kespro','Kesehatan Reproduksi','5.2')}
+  ${abatSeksi('napza','NAPZA','5.3')}
+
+  <div class="bab">6.1 Penutup</div>
+  ${gl(pt.kesimpulan||'').filter(l=>l.trim()).length?gl(pt.kesimpulan).map(l=>`<p class="pars">${l||'&nbsp;'}</p>`).join(''):'<p class="pars"><i>Kesimpulan belum diisi.</i></p>'}
+  <div class="subbab">6.1. Kendala</div>
+  ${gl(pt.kendala||'').filter(l=>l.trim()).length?`<ul class="lap-list">${gl(pt.kendala).filter(l=>l.trim()).map(l=>`<li>${l.replace(/^[-•]\s*/,'')}</li>`).join('')}</ul>`:'<p class="pars"><i>Belum diisi.</i></p>'}
+  <div class="subbab">6.2. Evaluasi</div>
+  ${gl(pt.evaluasi||'').filter(l=>l.trim()).length?`<ul class="lap-list">${gl(pt.evaluasi).filter(l=>l.trim()).map(l=>`<li>${l.replace(/^[-•]\s*/,'')}</li>`).join('')}</ul>`:'<p class="pars"><i>Belum diisi.</i></p>'}
+
+  <div class="lap-ttd">
+    <div><div>Mengetahui,</div><div>Kepala Puskesmas Tambora</div><div class="ttd-name">${kapus}</div><div class="ttd-nip">NIP. ${kapusNip}</div></div>
+    <div><div>Jakarta, ${tglCetak}</div><div>Pembuat Laporan</div><div class="ttd-name">${S.user.n}</div><div class="ttd-nip">NIP. ${S.user.nip||'____________________'}</div></div>
+  </div>
+
+  <div style="page-break-before:always"></div>
+  <div class="bab">LAMPIRAN</div>
+  <p class="pars">Dokumentasi hasil kegiatan minimal 4 foto per bulan dari kegiatan yang berbeda.</p>
+  ${fotoSec(pen,'Penyuluhan Kesehatan (minimal 4 foto)')}
+  ${fotoSec([...(kri.pra||[]),...(kri.saat||[]),...(kri.pasca||[])],'Penyuluhan Krisis Kesehatan (minimal 4 foto)')}
+  ${fotoSec([...(abat.hiv||[]),...(abat.kespro||[]),...(abat.napza||[])],'Penyuluhan ABAT (minimal 4 foto)')}
+  </div>`;
+}
+function expPen(){const b=new Blob([JSON.stringify({meta:{unit:S.user.unit,tw:S.tw},data:gPen()},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`pen_${S.tw}.json`;a.click();toast('📁 Diekspor!');}
+function impPen(ev){const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{try{const j=JSON.parse(e.target.result);if(j.data){sPen(j.data);pLap();toast('✅ Data dimuat!');}}catch{alert('File tidak valid.');}};r.readAsText(f);}
+
+// ═══════════════════════════════════════════════
+// GERMAS — SIDEBAR & ROUTING
+// ═══════════════════════════════════════════════
+function buildSbGermas(){
+  const isAdmin=S.user.role==='admin';
+  $('sidebar').innerHTML=`
+    <div style="padding:.7rem .82rem;border-bottom:1px solid var(--border)">
+      <div class="ver" style="margin-bottom:.28rem;text-transform:uppercase;letter-spacing:.05em">Bulan</div>
+      ${blnSel("S.bln=this.value;buildSbGermas()")}
+    </div>
+    <div class="sb-sec">GERMAS</div>
+    ${niG('gdash','📊','Dashboard',_gp)}
+    ${niG('gindikator','📋','Input Kegiatan',_gp,'nb-gkeg')}
+    ${niG('gkampanye','📣','Input Kampanye',_gp,'nb-gkamp')}
+    ${niG('glap','📄','Cetak Laporan',_gp)}
+    ${isAdmin?`<div class="sb-sec">Admin</div>${niG('gpengaturan','⚙️','Pengaturan',_gp)}${niG('gakun','👥','Kelola Akun',_gp)}`:''}
+    <div class="sb-bot"><div class="ver">SIMKES Tambora v4.1 · 2026</div></div>`;
+  updPer(); renderG(_gp);
+}
+function niG(page,ic,lbl,cur,bid=''){
+  return`<div class="ni${cur===page?' active':''}" onclick="renderG('${page}')"><span class="ni-ic">${ic}</span>${lbl}${bid?`<span class="ni-bd" id="${bid}">0</span>`:''}</div>`;
+}
+function renderG(pg){
+  _gp=pg; buildSbGermas(); updPer();
+  if(pg==='gdash')gDash();
+  else if(pg==='gindikator')gIndikator();
+  else if(pg==='gkampanye')gKampanye();
+  else if(pg==='glap')gLap();
+  else if(pg==='gpengaturan')pPengaturan();
+  else if(pg==='gakun')pAkun();
+}
+
+// ═══════════════════════════════════════════════
+// GERMAS — DASHBOARD
+// ═══════════════════════════════════════════════
+function gDash(){
+  const d=gG();const keg=d.kegiatan||[];const kamp=d.kampanye||[];
+  const bp=S.bln.split('-');const bl=MID[parseInt(bp[1])-1]+' '+bp[0];
+  const tL=keg.reduce((s,g)=>s+(+g.pl||0),0),tP=keg.reduce((s,g)=>s+(+g.pp||0),0);
+  mc().innerHTML=`
+  <div class="ph"><div><h2>Dashboard GERMAS</h2><p>${S.user.unit} · ${bl}</p></div>
+  <div class="pa no-print"><button class="btn btn-orange" onclick="renderG('gindikator')">➕ Input Kegiatan</button><button class="btn btn-teal" onclick="renderG('glap')">📄 Cetak Laporan</button></div></div>
+  <div class="sg">
+    <div class="sc c1"><div class="sc-ico">📋</div><div class="sc-val">${keg.length}</div><div class="sc-lbl">Kegiatan GERMAS</div></div>
+    <div class="sc c2"><div class="sc-ico">👥</div><div class="sc-val">${(tL+tP).toLocaleString()}</div><div class="sc-lbl">Total Peserta</div></div>
+    <div class="sc c3"><div class="sc-ico">📣</div><div class="sc-val">${kamp.length}</div><div class="sc-lbl">Kampanye Kesehatan</div></div>
+    <div class="sc c4"><div class="sc-ico">👥</div><div class="sc-val">${kamp.reduce((s,r)=>s+r.peserta,0).toLocaleString()}</div><div class="sc-lbl">Sasaran Kampanye</div></div>
+  </div>
+  <div class="panel"><div class="ph2"><h3>🌿 Rekapitulasi per Indikator</h3></div><div class="pb p0"><div class="tw"><table class="ut">
+    <thead><tr><th>Ind.</th><th>Nama Indikator</th><th>Kegiatan</th><th>Peserta L</th><th>Peserta P</th><th>Total</th></tr></thead>
+    <tbody>${GI.map(ind=>{const gs=keg.filter(g=>g.ind===ind.id);const l=gs.reduce((s,g)=>s+(+g.pl||0),0),p=gs.reduce((s,g)=>s+(+g.pp||0),0);return`<tr><td>${ind.ic} ${ind.id}</td><td style="color:${ind.col};font-weight:600">${ind.nm}</td><td class="tc">${gs.length}</td><td class="tc">${l}</td><td class="tc">${p}</td><td class="tc"><b>${l+p}</b></td></tr>`;}).join('')}</tbody>
+    <tfoot><tr><td colspan="2" style="text-align:right;padding:.44rem .68rem">Total</td><td class="tc">${keg.length}</td><td class="tc">${tL}</td><td class="tc">${tP}</td><td class="tc"><b>${tL+tP}</b></td></tr></tfoot>
+  </table></div></div></div>`;
+  const nb=$('nb-gkeg');if(nb)nb.textContent=keg.length;
+  const nk=$('nb-gkamp');if(nk)nk.textContent=kamp.length;
+}
+
+// ═══════════════════════════════════════════════
+// GERMAS — INPUT KEGIATAN PER INDIKATOR
+// ═══════════════════════════════════════════════
+function gIndikator(){
+  const d=gG();const can=S.user.role!=='viewer';
+  mc().innerHTML=`<div class="ph"><div><h2>Input Kegiatan GERMAS</h2><p>Input berdasarkan 6 indikator GERMAS</p></div>
+  <div class="pa no-print">${can?`<button class="btn btn-orange" onclick="openGMod()">➕ Tambah Kegiatan</button>`:''}</div></div>
+  <div class="ind-tabs">${GI.map(ind=>`<div class="ind-tab${_git===ind.id?' active':''}" onclick="_git=${ind.id};gIndikator()" style="${_git===ind.id?`background:${ind.col};border-color:${ind.col};color:#fff`:''}">${ind.ic} Ind ${ind.id}</div>`).join('')}</div>
+  ${gIndTbl(_git)}`;
+  const nb=$('nb-gkeg');if(nb)nb.textContent=(d.kegiatan||[]).length;
+}
+function gIndTbl(indId){
+  const d=gG();const rows=(d.kegiatan||[]).map((r,i)=>({...r,_i:i})).filter(r=>r.ind===indId);
+  const ind=GI.find(x=>x.id===indId);const can=S.user.role!=='viewer';
+  return`<div class="panel"><div class="ph2" style="border-left:4px solid ${ind.col}"><h3>${ind.ic} Ind ${ind.id}: ${ind.nm}</h3><span class="badge" style="background:${ind.col}20;color:${ind.col}">${rows.length} kegiatan</span></div>
+  <div class="pb p0"><div class="tw"><table class="ut"><thead><tr><th>#</th><th>Tanggal</th><th>Jenis</th><th>Tatanan</th><th>Tempat</th><th>L</th><th>P</th><th>Total</th>${can?'<th class="no-print">Aksi</th>':''}</tr></thead>
+  <tbody>${rows.length?rows.map((r,n)=>`<tr><td>${n+1}</td><td style="white-space:nowrap">${r.tgl||'-'}</td><td>${r.jenis}</td><td><span class="badge b-gray">${r.tatanan||'-'}</span></td><td>${r.tempat||'-'}</td><td class="tc">${r.pl||0}</td><td class="tc">${r.pp||0}</td><td class="tc"><b>${(+r.pl||0)+(+r.pp||0)}</b></td>${can?`<td class="no-print" style="white-space:nowrap"><button class="btn btn-outline btn-sm" onclick="openGMod(${r._i})">✏️</button><button class="btn btn-danger btn-sm" style="margin-left:.18rem" onclick="delG(${r._i})">🗑️</button></td>`:''}</tr>`).join(''):`<tr><td colspan="9" style="text-align:center;color:#888;font-style:italic;padding:1.5rem">Belum ada kegiatan.</td></tr>`}</tbody>
+  ${rows.length?`<tfoot><tr><td colspan="5" style="text-align:right;padding:.44rem .68rem">Sub-Total</td><td class="tc">${rows.reduce((s,r)=>s+(+r.pl||0),0)}</td><td class="tc">${rows.reduce((s,r)=>s+(+r.pp||0),0)}</td><td class="tc"><b>${rows.reduce((s,r)=>s+(+r.pl||0)+(+r.pp||0),0)}</b></td>${can?'<td></td>':''}</tr></tfoot>`:''}</table></div></div></div>`;
+}
+function openGMod(idx=null){
+  const d=gG();const r=idx!==null?d.kegiatan[idx]:null;
+  const indOpts=GI.map(ind=>`<option value="${ind.id}" ${r?.ind===ind.id?'selected':''}>${ind.ic} Ind ${ind.id}: ${ind.nm}</option>`).join('');
+  openModal(idx!==null?'Edit Kegiatan GERMAS':'Tambah Kegiatan GERMAS',`
+    <div class="fg2">
+      <div class="ff"><label>Tanggal *</label><input type="date" id="gk-t" value="${r?.tgl||''}"></div>
+      <div class="ff"><label>Indikator *</label><select id="gk-ind" onchange="updJenis()">${indOpts}</select></div>
+      <div class="ff full"><label>Jenis Kegiatan *</label><select id="gk-j"><option value="">— Pilih —</option></select></div>
+      <div class="ff"><label>Tatanan</label><select id="gk-ta">${TATANAN.map(t=>`<option ${r?.tatanan===t?'selected':''}>${t}</option>`).join('')}</select></div>
+      <div class="ff"><label>Tempat</label><input type="text" id="gk-lo" value="${e(r?.tempat||'')}"></div>
+      <div class="ff"><label>Peserta L</label><input type="number" id="gk-pl" value="${r?.pl||0}" min="0"></div>
+      <div class="ff"><label>Peserta P</label><input type="number" id="gk-pp" value="${r?.pp||0}" min="0"></div>
+      <div class="ff"><label>Lintas Sektor</label><input type="text" id="gk-ls" value="${e(r?.lintas||'')}"></div>
+      <div class="ff"><label>Anggaran (Rp)</label><input type="number" id="gk-ang" value="${r?.ang||0}" min="0"></div>
+      <div class="ff"><label>Sumber Anggaran</label><select id="gk-sa">${['BOK','BLUD','APBD','Swadaya','Lintas Sektor','Non-Budgeting'].map(s=>`<option ${r?.sumber===s?'selected':''}>${s}</option>`).join('')}</select></div>
+      <div class="ff full"><label>Hasil/Output</label><textarea id="gk-out" rows="2">${e(r?.output||'')}</textarea></div>
+    </div>`,
+  `<button class="btn btn-ghost" onclick="closeModal()">Batal</button><button class="btn btn-orange" onclick="saveGMod(${idx})">💾 Simpan</button>`);
+  updJenis(r?.jenis);
+}
+function updJenis(sel=''){const ind=GI.find(x=>x.id===parseInt(vv('gk-ind')));const s=$('gk-j');if(!s||!ind)return;s.innerHTML='<option value="">— Pilih —</option>'+ind.jenis.map(j=>`<option ${j===sel?'selected':''}>${j}</option>`).join('');}
+function saveGMod(idx){
+  if(!vv('gk-t')||!vv('gk-j')){toast('⚠️ Tanggal dan jenis wajib');return;}
+  const rec={tgl:vv('gk-t'),ind:parseInt(vv('gk-ind')),jenis:vv('gk-j'),tatanan:vv('gk-ta'),tempat:vv('gk-lo'),pl:+vv('gk-pl')||0,pp:+vv('gk-pp')||0,lintas:vv('gk-ls'),ang:+vv('gk-ang')||0,sumber:vv('gk-sa'),output:vv('gk-out')};
+  const d=gG();if(!d.kegiatan)d.kegiatan=[];if(idx!==null)d.kegiatan[idx]=rec;else d.kegiatan.push(rec);
+  sG(d);closeModal();gIndikator();toast('✅ Disimpan');
+}
+function delG(i){if(!confirm('Hapus?'))return;const d=gG();d.kegiatan.splice(i,1);sG(d);gIndikator();toast('🗑️ Dihapus');}
+
+// ═══════════════════════════════════════════════
+// GERMAS — INPUT KAMPANYE + FOTO
+// ═══════════════════════════════════════════════
+function gKampanye(){
+  const d=gG();const kamp=d.kampanye||[];const can=S.user.role!=='viewer';
+  mc().innerHTML=`<div class="ph"><div><h2>Input Kampanye GERMAS</h2><p>Laporan kegiatan kampanye kesehatan</p></div>
+  <div class="pa no-print">${can?`<button class="btn btn-orange" onclick="openKampMod()">➕ Tambah Kampanye</button>`:''}</div></div>
+  <div class="panel"><div class="ph2"><h3>📣 Daftar Kampanye Kesehatan</h3></div><div class="pb p0"><div class="tw"><table class="ut">
+    <thead><tr><th>#</th><th>Tema Kampanye</th><th>Tanggal</th><th>Lokasi</th><th>Sasaran</th><th>Narasumber</th><th>Pelaksana</th><th>📷</th>${can?'<th class="no-print">Aksi</th>':''}</tr></thead>
+    <tbody>${kamp.length?kamp.map((r,i)=>`<tr>
+      <td>${i+1}</td><td><b>${r.tema}</b></td><td style="white-space:nowrap">${r.tgl||'-'}</td><td>${r.lokasi||'-'}</td><td class="tc">${r.peserta}</td><td>${r.narasumber||'-'}</td><td>${r.pelaksana||'-'}</td>
+      <td class="tc"><span class="badge ${fotoCnt(r.fotos)>=4?'b-green':'b-orange'}">${fotoCnt(r.fotos)}/4</span>
+        <button class="btn btn-outline btn-sm no-print" style="margin-left:.2rem" onclick="openFotoModal('kamp',${i})">📷</button></td>
+      ${can?`<td class="no-print" style="white-space:nowrap"><button class="btn btn-outline btn-sm" onclick="openKampMod(${i})">✏️</button><button class="btn btn-danger btn-sm" style="margin-left:.18rem" onclick="delKamp(${i})">🗑️</button></td>`:''}
+    </tr>`).join(''):`<tr><td colspan="9" style="text-align:center;color:#888;font-style:italic;padding:1.5rem">Belum ada kampanye.</td></tr>`}</tbody>
+  </table></div></div></div>`;
+  const nb=$('nb-gkamp');if(nb)nb.textContent=kamp.length;
+}
+function openKampMod(idx=null){
+  const d=gG();const r=idx!==null?d.kampanye[idx]:null;
+  _tmpF=(r?.fotos||[null,null,null,null]).slice();
+  openModal(idx!==null?'Edit Kampanye':'Tambah Kampanye Kesehatan',`
+    <div class="fg2">
+      <div class="ff full"><label>Tema Kampanye *</label><input type="text" id="km-tema" value="${e(r?.tema||'')}"></div>
+      <div class="ff"><label>Tanggal *</label><input type="date" id="km-tgl" value="${r?.tgl||''}"></div>
+      <div class="ff"><label>Lokasi / Tempat *</label><input type="text" id="km-lok" value="${e(r?.lokasi||'')}"></div>
+      <div class="ff full"><label>Dasar Hukum</label><textarea id="km-huk" rows="2">${e(r?.dasar_hukum||'')}</textarea></div>
+      <div class="ff full"><label>Gambaran Umum / Latar Belakang</label><textarea id="km-gb" rows="3">${e(r?.gambaran||'')}</textarea></div>
+      <div class="ff full"><label>Tujuan Kegiatan</label><textarea id="km-tuj" rows="2">${e(r?.tujuan||'')}</textarea></div>
+      <div class="ff"><label>Jumlah Sasaran / Peserta</label><input type="number" id="km-pes" value="${r?.peserta||0}" min="0"></div>
+      <div class="ff"><label>Narasumber</label><input type="text" id="km-nar" value="${e(r?.narasumber||'')}"></div>
+      <div class="ff"><label>SKPD/UKPD Pelaksana</label><input type="text" id="km-pel" value="${e(r?.pelaksana||'')}"></div>
+      <div class="ff"><label>Lintas Sektor Terlibat</label><input type="text" id="km-ls" value="${e(r?.lintas||'')}"></div>
+      <div class="ff"><label>Sumber Pembiayaan</label><input type="text" id="km-biy" value="${e(r?.biaya||'')}"></div>
+      <div class="ff full"><label>Hasil Kegiatan</label><textarea id="km-has" rows="3">${e(r?.hasil||'')}</textarea></div>
+      <div class="ff full"><label>Kendala</label><textarea id="km-ken" rows="2">${e(r?.kendala||'')}</textarea></div>
+      <div class="ff full"><label>Evaluasi</label><textarea id="km-eva" rows="2">${e(r?.evaluasi||'')}</textarea></div>
+      <div class="ff full"><label>📷 Dokumentasi Foto (minimal 4)</label>${fotoUploadHtml()}</div>
+    </div>`,
+  `<button class="btn btn-ghost" onclick="closeModal()">Batal</button><button class="btn btn-orange" onclick="saveKampMod(${idx})">💾 Simpan</button>`);
+}
+function saveKampMod(idx){
+  if(!vv('km-tema')||!vv('km-tgl')){toast('⚠️ Tema dan tanggal wajib');return;}
+  const d=gG();if(!d.kampanye)d.kampanye=[];
+  const oldF=(idx!==null&&d.kampanye[idx])?d.kampanye[idx].fotos||[]:[];
+  const fotos=_tmpF.map((v,i)=>v!==null?v:(oldF[i]||null));
+  const rec={tema:vv('km-tema'),tgl:vv('km-tgl'),lokasi:vv('km-lok'),dasar_hukum:vv('km-huk'),gambaran:vv('km-gb'),tujuan:vv('km-tuj'),peserta:+vv('km-pes')||0,narasumber:vv('km-nar'),pelaksana:vv('km-pel'),lintas:vv('km-ls'),biaya:vv('km-biy'),hasil:vv('km-has'),kendala:vv('km-ken'),evaluasi:vv('km-eva'),fotos};
+  if(idx!==null)d.kampanye[idx]=rec;else d.kampanye.push(rec);
+  sG(d);closeModal();gKampanye();toast('✅ Disimpan');
+}
+function delKamp(i){if(!confirm('Hapus?'))return;const d=gG();d.kampanye.splice(i,1);sG(d);gKampanye();toast('🗑️ Dihapus');}
+
+// ═══════════════════════════════════════════════
+// GERMAS — LAPORAN CETAK
+// ═══════════════════════════════════════════════
+function gLap(){
+  const d=gG();const keg=d.kegiatan||[];const kamp=d.kampanye||[];
+  const bp=S.bln.split('-');const bl=MID[parseInt(bp[1])-1]+' '+bp[0];
+  const tL=keg.reduce((s,g)=>s+(+g.pl||0),0),tP=keg.reduce((s,g)=>s+(+g.pp||0),0),tA=keg.reduce((s,g)=>s+(+g.ang||0),0);
+  const kapus=getKapus();const kapusNip=getKapusNip();
+  mc().innerHTML=`<div class="ph"><div><h2>Cetak Laporan GERMAS</h2><p>Laporan bulanan ${bl}</p></div>
+  <div class="pa no-print">
+    <button class="btn btn-ghost" onclick="expG()">⬇️ Ekspor</button>
+    <label class="btn btn-ghost" style="cursor:pointer">📂 Impor<input type="file" accept=".json" onchange="impG(event)" style="display:none"></label>
+    <button class="btn btn-teal" onclick="window.print()">🖨️ Cetak / PDF</button>
+  </div></div>
+
+  <!-- LAPORAN KEGIATAN GERMAS -->
+  <div class="lap-root">
+    <div class="kop"><div class="kop-logo">🏥</div><div class="kop-text"><div class="k1">PEMERINTAH DAERAH KHUSUS IBUKOTA JAKARTA</div><div class="k1">DINAS KESEHATAN SUKU DINAS KESEHATAN KOTA ADMINISTRASI JAKARTA BARAT</div><div class="k2">PUSAT KESEHATAN MASYARAKAT TAMBORA</div><div class="k3">Jalan Krendang Utara No. 4, Tambora, Jakarta Barat, DKI Jakarta 11260</div><div class="k4">Telepon 021-6313651, 021-6318822 | www.puskesmastambora.com</div></div></div>
+    <div class="lt-block"><div class="lt1">LAPORAN KEGIATAN GERMAS</div><div>GERAKAN MASYARAKAT HIDUP SEHAT</div><div>PUSKESMAS TAMBORA</div><div>PERIODE: ${bl.toUpperCase()}</div></div>
+    <div class="bab">I. REKAPITULASI KEGIATAN GERMAS</div>
+    <table class="lt"><thead><tr><th>No.</th><th>Indikator</th><th>Jumlah Kegiatan</th><th>Peserta L</th><th>Peserta P</th><th>Total</th><th>Anggaran</th></tr></thead>
+    <tbody>${GI.map((ind,i)=>{const gs=keg.filter(g=>g.ind===ind.id);const l=gs.reduce((s,g)=>s+(+g.pl||0),0),p=gs.reduce((s,g)=>s+(+g.pp||0),0),a=gs.reduce((s,g)=>s+(+g.ang||0),0);return`<tr><td class="tc">${i+1}</td><td>${ind.ic} Ind ${ind.id}: ${ind.nm}</td><td class="tc">${gs.length}</td><td class="tc">${l}</td><td class="tc">${p}</td><td class="tc"><b>${l+p}</b></td><td class="tc">Rp ${a.toLocaleString()}</td></tr>`;}).join('')}</tbody>
+    <tfoot><tr><td colspan="2" style="text-align:right;padding:.32rem .5rem">Total</td><td class="tc">${keg.length}</td><td class="tc">${tL}</td><td class="tc">${tP}</td><td class="tc"><b>${tL+tP}</b></td><td class="tc">Rp ${tA.toLocaleString()}</td></tr></tfoot></table>
+    ${GI.map(ind=>{const gs=keg.filter(g=>g.ind===ind.id);if(!gs.length)return`<div class="bab" style="color:${ind.col}">II.${ind.id}. ${ind.ic} INDIKATOR ${ind.id}: ${ind.nm.toUpperCase()}</div><p class="pars"><i>Tidak ada kegiatan pada periode ini.</i></p>`;
+    return`<div class="bab" style="color:${ind.col}">II.${ind.id}. ${ind.ic} INDIKATOR ${ind.id}: ${ind.nm.toUpperCase()}</div>
+    <table class="lt"><thead><tr><th>No.</th><th>Tanggal</th><th>Jenis Kegiatan</th><th>Tatanan</th><th>Tempat</th><th>L</th><th>P</th><th>Total</th><th>Lintas Sektor</th><th>Anggaran</th></tr></thead>
+    <tbody>${gs.map((r,i)=>`<tr><td class="tc">${i+1}</td><td style="white-space:nowrap">${r.tgl||'-'}</td><td>${r.jenis}</td><td>${r.tatanan||'-'}</td><td>${r.tempat||'-'}</td><td class="tc">${r.pl||0}</td><td class="tc">${r.pp||0}</td><td class="tc"><b>${(+r.pl||0)+(+r.pp||0)}</b></td><td>${r.lintas||'-'}</td><td class="tc">Rp ${(r.ang||0).toLocaleString()}</td></tr>`).join('')}</tbody>
+    <tfoot><tr><td colspan="5" style="text-align:right;padding:.32rem .5rem">Sub-Total</td><td class="tc">${gs.reduce((s,r)=>s+(+r.pl||0),0)}</td><td class="tc">${gs.reduce((s,r)=>s+(+r.pp||0),0)}</td><td class="tc"><b>${gs.reduce((s,r)=>s+(+r.pl||0)+(+r.pp||0),0)}</b></td><td></td><td class="tc">Rp ${gs.reduce((s,r)=>s+(+r.ang||0),0).toLocaleString()}</td></tr></tfoot></table>`;}).join('')}
+    <div class="lap-ttd">
+      <div><div>Mengetahui,</div><div>Kepala Puskesmas Tambora</div><div class="ttd-name">${kapus}</div><div class="ttd-nip">NIP. ${kapusNip}</div></div>
+      <div><div>Jakarta, ${new Date().toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'})}</div><div>Pembuat Laporan</div><div class="ttd-name">${S.user.n}</div><div class="ttd-nip">NIP. ${S.user.nip||'____________________'}</div></div>
+    </div>
+  </div>
+
+  <!-- LAPORAN KAMPANYE (satu per satu, pisah halaman) -->
+  ${kamp.length?kamp.map(r=>`
+  <div class="lap-root" style="page-break-before:always;margin-top:2rem">
+    <div class="kop"><div class="kop-logo">🏥</div><div class="kop-text"><div class="k1">PEMERINTAH DAERAH KHUSUS IBUKOTA JAKARTA</div><div class="k1">DINAS KESEHATAN SUKU DINAS KESEHATAN KOTA ADMINISTRASI JAKARTA BARAT</div><div class="k2">PUSAT KESEHATAN MASYARAKAT TAMBORA</div><div class="k3">Jalan Krendang Utara No. 4, Tambora, Jakarta Barat, DKI Jakarta 11260</div><div class="k4">Telepon 021-6313651, 021-6318822 | www.puskesmastambora.com</div></div></div>
+    <div class="lt-block"><div class="lt1">LAPORAN PELAKSANAAN KEGIATAN KAMPANYE KESEHATAN</div><div>${r.tema.toUpperCase()}</div><div>DI ${(r.lokasi||'').toUpperCase()}</div></div>
+    <div class="bab">1. Latar Belakang</div>
+    <div class="subbab">a. Dasar Hukum</div><p class="pars">${r.dasar_hukum||'—'}</p>
+    <div class="subbab">b. Gambaran Umum</div><p class="pars">${r.gambaran||'—'}</p>
+    <div class="bab">2. Tujuan Kegiatan</div><p class="pars">${r.tujuan||'—'}</p>
+    <div class="bab">3. Sasaran</div><p class="pars">${r.peserta} peserta. Lintas sektor: ${r.lintas||'—'}</p>
+    <div class="bab">4. Tema</div><p class="pars">${r.tema}</p>
+    <div class="bab">5. Narasumber</div><p class="pars">${r.narasumber||'—'}</p>
+    <div class="bab">6. Pelaksanaan</div><p class="pars">Tanggal: ${r.tgl||'—'} | Tempat: ${r.lokasi||'—'}</p>
+    <div class="bab">7. Pelaksana</div><p class="pars">${r.pelaksana||'—'}</p>
+    <div class="bab">8. Pembiayaan</div><p class="pars">${r.biaya||'—'}</p>
+    <div class="bab">9. Hasil Kegiatan</div><p class="pars">${r.hasil||'—'}</p>
+    <div class="bab">10. Penutup</div>
+    <div class="subbab">a. Kendala</div><p class="pars">${r.kendala||'—'}</p>
+    <div class="subbab">b. Evaluasi</div><p class="pars">${r.evaluasi||'—'}</p>
+    <div class="lap-ttd">
+      <div><div>Mengetahui,</div><div>Kepala Puskesmas Tambora</div><div class="ttd-name">${kapus}</div><div class="ttd-nip">NIP. ${kapusNip}</div></div>
+      <div><div>Jakarta, ${r.tgl?new Date(r.tgl).toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'}):new Date().toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'})}</div><div>Pembuat Laporan</div><div class="ttd-name">${S.user.n}</div><div class="ttd-nip">NIP. ${S.user.nip||'____________________'}</div></div>
+    </div>
+    ${(r.fotos||[]).filter(Boolean).length?`<div style="page-break-before:always"></div><div class="bab">LAMPIRAN – Dokumentasi Foto</div><div class="foto-grid-print">${(r.fotos||[]).filter(Boolean).map((src,fi)=>`<div class="fg-box"><img src="${src}" class="fg-img"><div class="fg-cap">Dokumentasi ${fi+1} – ${r.tema}</div></div>`).join('')}</div>`:''}
+  </div>`).join(''):''}`;
+}
+function expG(){const b=new Blob([JSON.stringify({meta:{unit:S.user.unit,bln:S.bln},data:gG()},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`germas_${S.bln}.json`;a.click();toast('📁 Diekspor!');}
+function impG(ev){const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{try{const j=JSON.parse(e.target.result);if(j.data){sG(j.data);gLap();toast('✅ Data dimuat!');}}catch{alert('File tidak valid.');}};r.readAsText(f);}
+
+// ═══════════════════════════════════════════════
+// FOTO — universal modal
+// ═══════════════════════════════════════════════
+function fotoUploadHtml(){
+  return`<div class="foto-upload-grid">${[0,1,2,3].map(i=>{const src=_tmpF[i];return`<div class="fub" id="fub${i}">
+    <input type="file" accept="image/*" onchange="onFotoChange(${i},this)">
+    ${src?`<img src="${src}"><button class="fub-del" onclick="rmFoto(${i});event.stopPropagation()">×</button>`:`<div class="fub-ico">📷</div><div class="fub-lbl">Foto ${i+1}</div>`}
+  </div>`;}).join('')}</div>
+  <div style="font-size:.7rem;color:var(--muted);margin-top:.3rem">💡 Upload foto langsung di sini, lalu tekan Simpan.</div>`;
+}
+function onFotoChange(idx,input){
+  const f=input.files[0];if(!f)return;
+  const rdr=new FileReader();rdr.onload=ev=>{
+    _tmpF[idx]=ev.target.result;
+    const box=$('fub'+idx);if(!box)return;
+    box.innerHTML=`<input type="file" accept="image/*" onchange="onFotoChange(${idx},this)"><img src="${ev.target.result}"><button class="fub-del" onclick="rmFoto(${idx});event.stopPropagation()">×</button>`;
+  };rdr.readAsDataURL(f);
+}
+function rmFoto(idx){
+  _tmpF[idx]=null;
+  const box=$('fub'+idx);if(!box)return;
+  box.innerHTML=`<input type="file" accept="image/*" onchange="onFotoChange(${idx},this)"><div class="fub-ico">📷</div><div class="fub-lbl">Foto ${idx+1}</div>`;
+}
+
+// openFotoModal: buka modal hanya untuk foto dari data yang sudah tersimpan
+function openFotoModal(type,idx){
+  let src;
+  if(type==='pen-mat'){src=(gPen().pen[idx]?.fotos||[]).slice();}
+  else if(type.startsWith('kri-')){const fase=type.replace('kri-','');src=(gPen().krisis[fase][idx]?.fotos||[]).slice();}
+  else if(type.startsWith('abat-')){const at=type.replace('abat-','');src=(gPen().abat[at][idx]?.fotos||[]).slice();}
+  else if(type==='kamp'){src=(gG().kampanye[idx]?.fotos||[]).slice();}
+  _tmpF=[...Array(4)].map((_,i)=>src[i]||null);
+  openModal('📷 Kelola Foto Dokumentasi',fotoUploadHtml(),
+    `<button class="btn btn-ghost" onclick="closeModal()">Batal</button>
+     <button class="btn btn-primary" onclick="saveFotoModal('${type}',${idx})">💾 Simpan Foto</button>`);
+}
+function saveFotoModal(type,idx){
+  if(type==='pen-mat'){const d=gPen();const oldF=d.pen[idx].fotos||[];d.pen[idx].fotos=_tmpF.map((v,i)=>v!==null?v:(oldF[i]||null));sPen(d);closeModal();pPen();toast('✅ Foto disimpan');}
+  else if(type.startsWith('kri-')){const fase=type.replace('kri-','');const d=gPen();const oldF=d.krisis[fase][idx].fotos||[];d.krisis[fase][idx].fotos=_tmpF.map((v,i)=>v!==null?v:(oldF[i]||null));sPen(d);closeModal();pKrisis();toast('✅ Foto disimpan');}
+  else if(type.startsWith('abat-')){const at=type.replace('abat-','');const d=gPen();const oldF=d.abat[at][idx].fotos||[];d.abat[at][idx].fotos=_tmpF.map((v,i)=>v!==null?v:(oldF[i]||null));sPen(d);closeModal();pAbat();toast('✅ Foto disimpan');}
+  else if(type==='kamp'){const d=gG();const oldF=d.kampanye[idx].fotos||[];d.kampanye[idx].fotos=_tmpF.map((v,i)=>v!==null?v:(oldF[i]||null));sG(d);closeModal();gKampanye();toast('✅ Foto disimpan');}
+}
+function fotoCnt(fotos){return(fotos||[]).filter(Boolean).length;}
+
+// ═══════════════════════════════════════════════
+// KELOLA AKUN
+// ═══════════════════════════════════════════════
+function pAkun(){
+  const rl={admin:'role-admin',promkes:'role-promkes',viewer:'role-viewer'};
+  const rn={admin:'Admin',promkes:'Promkes',viewer:'Viewer'};
+  mc().innerHTML=`<div class="ph"><div><h2>Kelola Akun</h2></div></div>
+  <div style="background:#FFF8E1;border:1px solid #FFD54F;color:#7B4F00;border-radius:9px;padding:.65rem .95rem;font-size:.79rem;margin-bottom:.9rem">⚠️ Halaman ini hanya untuk <b>Administrator</b>.</div>
+  <div class="panel"><div class="ph2"><h3>👥 Daftar Akun Terdaftar (${ACCS.length} akun)</h3></div><div class="pb p0"><div class="tw"><table class="ut">
+    <thead><tr><th>#</th><th>Nama</th><th>Username</th><th>Unit</th><th>Peran</th></tr></thead>
+    <tbody>${ACCS.map((a,i)=>`<tr><td>${i+1}</td><td><b>${a.n}</b></td><td><code style="background:#EEF2F7;padding:.12rem .4rem;border-radius:4px;font-size:.76rem">${a.u}</code></td><td>${a.unit}</td><td><span class="role-chip ${rl[a.role]}">${rn[a.role]}</span></td></tr>`).join('')}</tbody>
+  </table></div></div></div>`;
+}
+
+// ═══════════════════════════════════════════════
+// MODAL
+// ═══════════════════════════════════════════════
+function openModal(t,b,f){
+  $('modal-title').textContent=t;
+  $('modal-body').innerHTML=b;
+  $('modal-foot').innerHTML=f;
+  $('modal').classList.remove('hidden');
+}
+function closeModal(){$('modal').classList.add('hidden');}
+
+// ═══════════════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════════════
+function $(id){return document.getElementById(id);}
+function mc(){return $('mc');}
+function vv(id){return $(id)?.value||'';}
+function e(s){return(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2600);}
+</script>
+</body>
+</html>
